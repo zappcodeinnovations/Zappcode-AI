@@ -5,6 +5,8 @@
   --font-display: 'DM Serif Display', serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-caveat: 'Caveat', cursive;
+  --font-robo: 'Chakra Petch', 'Instrument Sans', sans-serif;
+  --font-head: 'Sora', 'Instrument Sans', sans-serif;
   --font-dm-sans: 'DM Sans', sans-serif;
 
   --color-base: #0A0E17;
@@ -284,3 +286,49 @@
   100% { transform: translateX(100%); }
 }
 
+/* ===== AI OUTPUT REVEAL (product demos) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .ai-in { animation: ai-in 0.5s cubic-bezier(0.23,1,0.32,1) both; }
+  .ai-grow { transform-origin: left; animation: ai-grow 0.8s cubic-bezier(0.23,1,0.32,1) both; }
+  .ai-orbit { animation: ai-orbit 9s linear infinite; }
+  .ai-float { animation: ai-float 4.5s ease-in-out infinite; }
+  .ai-bob { animation: ai-bob 3.6s ease-in-out infinite; }
+  .agent-hand { transform-origin: 20% 94%; animation: agent-hand 4.6s ease-in-out infinite; }
+  .agent-float { animation: agent-float 4.6s ease-in-out infinite; }
+  .agent-tint { animation: agent-tint 10s ease-in-out infinite; }
+  .agent-ring { animation: agent-ring 10s ease-in-out infinite; }
+  .agent-eye { animation: agent-eye 10s ease-in-out infinite; }
+  .agent-eye-glow { animation: agent-eye-glow 10s ease-in-out infinite; }
+  .agent-eye-core { animation: agent-eye-core 10s ease-in-out infinite; }
+  .about-bob { animation: about-bob var(--bob-t, 5s) ease-in-out var(--bob-d, 0s) infinite; }
+  .ai-gear { animation: ai-turn 9s linear infinite; }
+  .ai-blink { animation: ai-blink 4.2s ease-in-out infinite; }
+  .ai-beacon { animation: ai-beacon 2.2s ease-in-out infinite; }
+  .ai-signal { animation: ai-signal 2.4s linear infinite both; }
+  .ai-eyes { animation: ai-eyes 3.2s ease-in-out infinite; }
+  .ai-wipe-up { animation: ai-wipe-up 0.9s cubic-bezier(0.65,0,0.35,1) both; }
+  .ai-wipe-down { animation: ai-wipe-down 0.9s cubic-bezier(0.65,0,0.35,1) both; }
+}
+@keyframes ai-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ai-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ai-signal { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -100; } }
+@keyframes ai-eyes { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes ai-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+/* the agents robot: its hand rocks about the wrist, the clock above it follows, and every blue light on it flows between blue and green */
+@keyframes agent-hand { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes agent-float { 0%, 100% { transform: translateY(-1.1cqw); } 50% { transform: translateY(1.1cqw); } }
+@keyframes agent-tint { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes agent-ring { 0%, 100% { stroke: #38BDF8; } 50% { stroke: #3DEB8A; } }
+@keyframes agent-eye { 0%, 100% { fill: #3AA8FF; stroke: #3AA8FF; } 50% { fill: #3DEB8A; stroke: #3DEB8A; } }
+@keyframes agent-eye-glow { 0%, 100% { fill: #1D6FFF; stroke: #1D6FFF; } 50% { fill: #12C463; stroke: #12C463; } }
+@keyframes agent-eye-core { 0%, 100% { fill: #E4F7FF; } 50% { fill: #E6FFF0; } }
+/* floating layers of the About scene; the distance is in cqw so it scales with the scene */
+@keyframes about-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(var(--bob, 1) * -1cqw); } }
+/* small, for drawings measured in their own units */
+@keyframes ai-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.8px); } }
+@keyframes ai-turn { to { transform: rotate(360deg); } }
+@keyframes ai-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes ai-beacon { 0%, 100% { opacity: 0; } 50% { opacity: 0.85; } }
+@keyframes ai-orbit { to { stroke-dashoffset: -1000; } }
+@keyframes ai-wipe-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ai-wipe-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }

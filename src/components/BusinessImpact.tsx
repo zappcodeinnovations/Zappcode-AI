@@ -209,7 +209,7 @@ const metrics = [
         desc: 'Optimized stock levels free up working capital that was sitting idle in warehouses — capital you can redeploy to growth.',
         icon: Package,
         glow: '#3B82F6',
-        numGradient: 'linear-gradient(90deg, #60A5FA 0%, #A78BFA 60%, #C084FC 100%)',
+        numGradient: 'linear-gradient(90deg, #2563EB 0%, #7C3AED 100%)',
         pattern: 'waves'
     },
     {
@@ -220,7 +220,7 @@ const metrics = [
         desc: 'Enterprises recover their full investment and see 3x returns within the first 12 months of going live.',
         icon: TrendingUp,
         glow: '#F97316',
-        numGradient: 'linear-gradient(90deg, #818CF8 0%, #C084FC 45%, #FB923C 100%)',
+        numGradient: 'linear-gradient(90deg, #6366F1 0%, #A855F7 50%, #EA580C 100%)',
         pattern: 'bars'
     },
     {
@@ -231,7 +231,7 @@ const metrics = [
         desc: 'Fewer emergency reorders, fewer markdowns, and far more confident production planning across every SKU.',
         icon: Target,
         glow: '#3B82F6',
-        numGradient: 'linear-gradient(90deg, #60A5FA 0%, #38BDF8 55%, #FB923C 100%)',
+        numGradient: 'linear-gradient(90deg, #2563EB 0%, #0EA5E9 55%, #EA580C 100%)',
         pattern: 'line'
     },
     {
@@ -242,7 +242,7 @@ const metrics = [
         desc: "Customers find what they're looking for — protecting revenue and strengthening brand trust at every touchpoint.",
         icon: ShieldCheck,
         glow: '#F97316',
-        numGradient: 'linear-gradient(90deg, #60A5FA 0%, #FB923C 70%, #F97316 100%)',
+        numGradient: 'linear-gradient(90deg, #2563EB 0%, #EA580C 75%, #F97316 100%)',
         pattern: 'radial'
     }
 ];
@@ -250,7 +250,7 @@ const metrics = [
 function CardBackdrop({ pattern, glow }: { pattern: string; glow: string }) {
     if (pattern === 'waves') {
         return (
-            <svg className="absolute bottom-0 left-0 w-full h-28 opacity-40" viewBox="0 0 300 100" preserveAspectRatio="none">
+            <svg className="absolute bottom-0 left-0 w-full h-12 opacity-40" viewBox="0 0 300 100" preserveAspectRatio="none">
                 {[0, 1, 2].map((i) => (
                     <path
                         key={i}
@@ -266,7 +266,7 @@ function CardBackdrop({ pattern, glow }: { pattern: string; glow: string }) {
     }
     if (pattern === 'bars') {
         return (
-            <svg className="absolute bottom-0 left-0 w-full h-24 opacity-70" viewBox="0 0 200 80" preserveAspectRatio="none">
+            <svg className="absolute bottom-0 left-0 w-full h-12 opacity-70" viewBox="0 0 200 80" preserveAspectRatio="none">
                 <polyline points="10,70 40,58 70,60 100,40 130,30 160,18 190,8" fill="none" stroke={glow} strokeWidth="2" />
                 {[10, 40, 70, 100, 130, 160, 190].map((x, i) => (
                     <rect key={i} x={x - 6} y={70 - (i + 1) * 8} width="12" height={(i + 1) * 8} fill={glow} opacity={0.15 + i * 0.05} rx="2" />
@@ -276,7 +276,7 @@ function CardBackdrop({ pattern, glow }: { pattern: string; glow: string }) {
     }
     if (pattern === 'line') {
         return (
-            <svg className="absolute bottom-0 left-0 w-full h-24 opacity-70" viewBox="0 0 200 80" preserveAspectRatio="none">
+            <svg className="absolute bottom-0 left-0 w-full h-12 opacity-70" viewBox="0 0 200 80" preserveAspectRatio="none">
                 <polyline
                     points="10,55 35,60 60,45 85,50 110,30 135,35 160,15 190,20"
                     fill="none"
@@ -292,7 +292,7 @@ function CardBackdrop({ pattern, glow }: { pattern: string; glow: string }) {
     }
     // radial
     return (
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-40 pointer-events-none">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-14 overflow-hidden pointer-events-none">
             {[1, 2, 3, 4].map((i) => (
                 <div
                     key={i}
@@ -308,7 +308,7 @@ function CardBackdrop({ pattern, glow }: { pattern: string; glow: string }) {
                 />
             ))}
             <div
-                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-1 h-16 rounded-full"
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-1 h-12 rounded-full"
                 style={{ background: `linear-gradient(to top, ${glow}, transparent)` }}
             />
         </div>
@@ -320,7 +320,7 @@ function MetricCard({
     index,
     inView
 }: {
-    metric: any;
+    metric: (typeof metrics)[number];
     index: number;
     inView: boolean;
 }) {
@@ -332,7 +332,7 @@ function MetricCard({
         const rect = e.currentTarget.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width - 0.5;
         const py = (e.clientY - rect.top) / rect.height - 0.5;
-        setTilt({ rx: py * -8, ry: px * 8 });
+        setTilt({ rx: py * -3, ry: px * 3 });
     };
     const handleMouseLeave = () => setTilt({ rx: 0, ry: 0 });
 
@@ -347,21 +347,20 @@ function MetricCard({
             <motion.div
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
-                animate={{ rotateX: tilt.rx, rotateY: tilt.ry, translateY: tilt.rx !== 0 || tilt.ry !== 0 ? -6 : 0 }}
+                animate={{ rotateX: tilt.rx, rotateY: tilt.ry, translateY: tilt.rx !== 0 || tilt.ry !== 0 ? -3 : 0 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 20 }}
                 style={{
                     transformStyle: 'preserve-3d',
-                    background: 'linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 100%)',
-                    backdropFilter: 'blur(6px)',
-                    WebkitBackdropFilter: 'blur(6px)',
-                    boxShadow: `0 4px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.04) inset`,
+                    background: `linear-gradient(160deg, #FFFFFF 45%, ${metric.glow}14 100%)`,
+                    borderColor: `${metric.glow}38`,
+                    boxShadow: '0 10px 30px rgba(15,23,42,0.06)',
                 }}
-                className="group relative border border-white/10 rounded-[16px] p-6 sm:p-7 md:p-8 overflow-hidden h-full flex flex-col"
+                className="group relative border-2 rounded-[16px] p-5 pb-[58px] sm:p-6 sm:pb-[58px] overflow-hidden h-full flex flex-col"
             >
                 {/* edge glow on hover */}
                 <div
                     className="absolute inset-0 rounded-[16px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                    style={{ boxShadow: `0 0 0 1px ${metric.glow}55, 0 12px 40px ${metric.glow}22` }}
+                    style={{ boxShadow: `0 0 0 1px ${metric.glow}66, 0 14px 36px ${metric.glow}26` }}
                 />
 
                 {/* decorative background pattern */}
@@ -369,35 +368,35 @@ function MetricCard({
 
                 {/* icon badge */}
                 <div
-                    className="relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center mb-5 border"
+                    className="relative z-10 w-10 h-10 rounded-full flex items-center justify-center mb-4 border"
                     style={{
                         borderColor: `${metric.glow}55`,
                         background: `${metric.glow}14`,
                         boxShadow: `0 0 16px ${metric.glow}33`
                     }}
                 >
-                    <Icon size={20} color={metric.glow} strokeWidth={2} />
+                    <Icon size={18} color={metric.glow} strokeWidth={2} />
                 </div>
 
-                <div className="relative z-10 mb-3">
+                <div className="relative z-10 mb-2.5">
                     <span
-                        className="text-[44px] sm:text-[52px] md:text-[60px] font-bold leading-none tracking-tight inline-block text-transparent bg-clip-text"
+                        className="text-[40px] sm:text-[44px] md:text-[50px] font-bold leading-none tracking-tight inline-block text-transparent bg-clip-text"
                         style={{ backgroundImage: metric.numGradient }}
                     >
                         {countVal}{metric.suffix}
                     </span>
                 </div>
 
-                <h3 className="relative z-10 text-[18px] sm:text-[20px] md:text-[22px] font-bold text-white mb-2 leading-snug">
+                <h3 className="relative z-10 text-[17px] sm:text-[18px] md:text-[19px] font-bold text-[#0B1030] mb-2 leading-snug text-balance">
                     {metric.heading}
                 </h3>
 
                 <div
-                    className="relative z-10 w-10 h-[3px] rounded-full mb-3"
+                    className="relative z-10 w-8 h-[3px] rounded-full mb-3"
                     style={{ background: metric.numGradient }}
                 />
 
-                <p className="relative z-10 text-[14px] sm:text-[15px] text-[#94A3B8] leading-[1.6]">
+                <p className="relative z-10 text-[14px] text-slate-600 leading-[1.6] text-pretty">
                     {metric.desc}
                 </p>
             </motion.div>
@@ -413,24 +412,24 @@ export default function BusinessImpact() {
         <section
             id="roi"
             ref={containerRef}
-            className="relative pt-20 md:pt-28 pb-20 md:pb-28 overflow-hidden"
-            style={{ background: 'var(--color-navy, #0A0F1E)' }}
+            className="relative overflow-hidden px-3 md:px-8"
+            style={{ background: '#F8FAFC' }}
         >
-            {/* ambient background glow */}
-            <div className="pointer-events-none absolute inset-0 opacity-60">
-                <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full blur-[120px]" style={{ background: 'radial-gradient(circle, #1E3A8A33, transparent 70%)' }} />
-                <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px]" style={{ background: 'radial-gradient(circle, #F9731622, transparent 70%)' }} />
+            {/* a faint wash of colour in the corners */}
+            <div className="pointer-events-none absolute inset-0">
+                <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full blur-[120px]" style={{ background: 'radial-gradient(circle, #3B82F622, transparent 70%)' }} />
+                <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px]" style={{ background: 'radial-gradient(circle, #F9731618, transparent 70%)' }} />
             </div>
 
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 relative z-10">
+            <div className="max-w-[1320px] mx-auto border-x border-[#0B1030]/10 px-4 sm:px-6 md:px-10 pt-16 md:pt-20 relative z-10">
                 {/* Header Area */}
-                <div className="flex flex-col items-center justify-center text-center mb-14 md:mb-20">
+                <div className="flex flex-col items-center justify-center text-center mb-10 md:mb-12">
                     <motion.span
                         initial={{ opacity: 0, y: -10 }}
                         animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
                         transition={{ duration: 0.5, ease: "easeOut" }}
                         className="text-[12px] md:text-sm font-bold tracking-[0.15em] uppercase mb-4"
-                        style={{ color: 'var(--color-cyan, #38BDF8)' }}
+                        style={{ color: '#2563EB' }}
                     >
                         THE RESULTS
                     </motion.span>
@@ -439,13 +438,13 @@ export default function BusinessImpact() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                         transition={{ duration: 0.6, delay: 0.1, ease: [0.23, 1, 0.32, 1] }}
-                        className="text-[30px] sm:text-[36px] md:text-[40px] lg:text-[48px] font-bold text-white mb-4 tracking-tight leading-[1.1]"
+                        className="text-[clamp(1.9rem,3.8vw,3.25rem)] font-bold text-[#0B1030] mb-5 tracking-tight leading-[1.1] text-balance"
                         style={{ fontFamily: "'DM Serif Display', serif" }}
                     >
                         Real Results Businesses Are{' '}
                         <span
                             className="text-transparent bg-clip-text"
-                            style={{ backgroundImage: 'linear-gradient(90deg, #FB923C, #F97316)' }}
+                            style={{ backgroundImage: 'linear-gradient(90deg, #F97316, #EA580C)' }}
                         >
                             Already Seeing
                         </span>
@@ -455,14 +454,14 @@ export default function BusinessImpact() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                         transition={{ duration: 0.6, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                        className="text-[16px] sm:text-[18px] md:text-[20px] text-[#94A3B8] max-w-[600px] px-4"
+                        className="text-[16px] sm:text-[18px] md:text-[20px] text-slate-500 max-w-[720px] text-balance"
                     >
                         These numbers come from real companies already using Zappcode.
                     </motion.p>
                 </div>
 
                 {/* Grid Area */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 md:gap-8 mb-14 md:mb-16">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mb-12 md:mb-14">
                     {metrics.map((metric, i) => (
                         <MetricCard
                             key={i}
@@ -480,8 +479,8 @@ export default function BusinessImpact() {
                     transition={{ duration: 0.8, delay: (metrics.length * 0.12) + 0.6, ease: "easeOut" }}
                     className="text-center px-4 relative"
                 >
-                    <div className="w-full max-w-md mx-auto h-px bg-gradient-to-r from-transparent via-white/15 to-transparent mb-5" />
-                    <p className="text-[13px] sm:text-[14px] md:text-[15px] italic text-[#64748B]">
+                    <div className="w-full max-w-md mx-auto h-px bg-gradient-to-r from-transparent via-[#0B1030]/15 to-transparent mb-6" />
+                    <p className="mx-auto max-w-[860px] text-[14px] sm:text-[15px] md:text-[16px] italic leading-relaxed text-slate-500 text-balance">
                         These aren't projections — they're outcomes measured across live enterprise deployments in FMCG, Retail, Pharma, and Manufacturing.
                     </p>
                 </motion.div>

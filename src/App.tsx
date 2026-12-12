@@ -1,25 +1,10 @@
 import React, { Suspense, useEffect, useState, useRef } from 'react';
 import LeadCaptureModal from './components/LeadCaptureModal';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import Hero from './components/Hero';
-import ProblemStatement from './components/ProblemStatement';
-import SolutionOverview from './components/SolutionOverview';
-import HowItWorksLight from './components/HowItWorksLight';
-import BusinessImpact from './components/BusinessImpact';
-import UseCases from './components/UseCases';
-// import Integration from './components/Integration';
-// import BrandStory from './components/BrandStory';
-// import SocialProof from './components/SocialProof';
-// import VisionCTA from './components/VisionCTA';
-import WhyZappcode from './components/WhyZappcode';
-import FinalCTA from './components/FinalCTA';
-import Footer from './components/Footer';
-
 
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
-// import AgentScrollSection from './components/AgentScrollSection';
-import AgentsSection from './components/AgentsSection';
+import HomePage from './pages/HomePage';
 
 function ScrollProgress() {
     const [width, setWidth] = useState(0);
@@ -34,8 +19,6 @@ function ScrollProgress() {
     }, []);
     return <div className="scroll-progress" style={{ width: `${width}%` }} />;
 }
-
-
 
 /* ── CTA Section Divider ── */
 export function CTADivider({ headline, sub, btnText, btnHref, icon: Icon, variant = 'gradient' }: {
@@ -177,22 +160,10 @@ const SolutionErpIntegrationPage = React.lazy(() => import('./pages/SolutionErpI
 
 const LondonEventPage = React.lazy(() => import('./pages/LondonEventPage'));
 
-function HomePage() {
-    return (
-        <main>
-            <Hero />
-            <ProblemStatement />
-            <SolutionOverview />
-            <HowItWorksLight />
-            <AgentsSection />
-            <UseCases />
-            <BusinessImpact />
-            <WhyZappcode />
-            <FinalCTA />
-            <Footer />
-        </main>
-    );
-}
+const ZemsHrmsPage = React.lazy(() => import('./pages/products/ZemsPage'));
+const DemandAiPage = React.lazy(() => import('./pages/products/DemandAiPage'));
+const ZBillingPage = React.lazy(() => import('./pages/products/ZBillingPage'));
+const ZappkodeCrmPage = React.lazy(() => import('./pages/products/CrmPage'));   // the old template page is still in pages/products/ZappkodeCrmPage.tsx
 
 function ScrollToTop() {
     const { pathname } = useLocation();
@@ -220,6 +191,11 @@ function App() {
                     <Route path="/solution/demand-forecasting" element={<SolutionDemandForecastingPage />} />
                     <Route path="/solution/erp-integration" element={<SolutionErpIntegrationPage />} />
                     <Route path="/london" element={<LondonEventPage />} />
+
+                    <Route path="/products/zems-hrms" element={<ZemsHrmsPage />} />
+                    <Route path="/products/demand-ai" element={<DemandAiPage />} />
+                    <Route path="/products/z-billing" element={<ZBillingPage />} />
+                    <Route path="/products/zappkode-crm" element={<ZappkodeCrmPage />} />
                 </Routes>
             </Suspense>
         </>

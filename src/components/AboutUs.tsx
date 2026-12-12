@@ -4,7 +4,7 @@ import { Target, Zap, ShieldCheck, Crown, Code, PenTool, Star, Users, Lightbulb 
 import founderImg from '../assets/founder.png';
 import enggTeamImg from '../assets/engg-team.png';
 import productTeamImg from '../assets/product-team.png';
-import aboutBannerImg from '../assets/about-banner.png';
+import AboutScene3D from './AboutScene3D';
 import aboutResponsiveImg from '../assets/about-responsive.png';
 
 const StatCounter = ({ endValue, suffix = "", isFloat = false }: { endValue: number, suffix?: string, isFloat?: boolean }) => {
@@ -30,8 +30,8 @@ const TiltCard = ({ children, className }: { children: React.ReactNode, classNam
   const ref = useRef<HTMLDivElement>(null);
   const x = useSpring(0, { stiffness: 400, damping: 40 });
   const y = useSpring(0, { stiffness: 400, damping: 40 });
-  const rotateX = useTransform(y, [-0.5, 0.5], ["12deg", "-12deg"]);
-  const rotateY = useTransform(x, [-0.5, 0.5], ["-12deg", "12deg"]);
+  const rotateX = useTransform(y, [-0.5, 0.5], ["3deg", "-3deg"]);
+  const rotateY = useTransform(x, [-0.5, 0.5], ["-3deg", "3deg"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -55,7 +55,7 @@ const TiltCard = ({ children, className }: { children: React.ReactNode, classNam
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       className={`relative ${className || ''} [perspective:1000px]`}
     >
-      <div style={{ transform: "translateZ(40px)" }} className="w-full h-full">
+      <div style={{ transform: "translateZ(12px) scale(0.988)" }} className="w-full h-full">
         {children}
       </div>
     </motion.div>
@@ -115,25 +115,22 @@ export default function AboutUs() {
   return (
     <div className="w-full overflow-hidden font-sans">
       {/* SECTION 1 — HERO INTRO (Light) */}
-      <section ref={s1Ref} className="relative pt-28 pb-12 md:pt-36 md:pb-20 lg:pt-40 lg:pb-24 bg-[#F8FAFC] flex flex-col lg:flex-row items-center min-h-[100svh] lg:min-h-[50vh] px-6 overflow-hidden">
+      <section ref={s1Ref} className="relative pt-28 pb-12 md:pt-36 md:pb-20 lg:pt-40 lg:pb-24 bg-[#F8FAFC] flex flex-col lg:flex-row items-center max-md:min-h-[max(100svh,1120px)] md:min-h-[100svh] lg:min-h-[50vh] px-6 overflow-hidden">
 
-        {/* Full Background Image - Desktop ONLY */}
-        <div
-          className="hidden lg:block absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-right bg-contain"
-          style={{
-            backgroundImage: `url(${aboutBannerImg})`,
-          }}
-        />
+        {/* Desktop: the illustration as a 3D scene. The flat picture it was cut from is kept in assets/about-banner.png. */}
+        <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none [container-type:size]">
+          <AboutScene3D />
+        </div>
 
-        {/* Full Background Image - Mobile/Tablet ONLY */}
+        {/* Phones: the tall picture behind the words. */}
         <div
-          className="block lg:hidden absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-bottom bg-cover"
+          className="block md:hidden absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-bottom bg-cover"
           style={{
             backgroundImage: `url(${aboutResponsiveImg})`,
           }}
         />
 
-        <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col lg:block">
+        <div className="max-w-6xl mx-auto w-full relative z-10 flex flex-col lg:block">
 
           {/* Text Content */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left max-w-2xl mt-4 lg:mt-0 relative z-20">
@@ -160,19 +157,26 @@ export default function AboutUs() {
               initial={{ opacity: 0, y: 20 }}
               animate={s1InView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-[15px] md:text-lg text-white lg:text-gray-600 max-w-[600px] leading-relaxed relative z-10"
+              className="text-[15px] md:text-lg text-slate-600 max-w-[600px] leading-relaxed relative z-10"
             >
-              {/* True Dark Fog - A borderless, glowing shadow just to create contrast without blocking the image */}
-              <span className="absolute inset-0 bg-black/60 blur-[30px] rounded-full block lg:hidden -z-10 scale-[1.2] pointer-events-none" />
               Zappcode was born from a simple frustration: enterprise teams with mountains of data still make demand decisions by gut feel. We built 9 AI agents that turn your existing ERP, POS, and spreadsheet data into real-time intelligence — without months of integration work.
             </motion.p>
+          </div>
+
+          {/* Tablets: the 3D scene sits under the words instead of behind them. */}
+          {/* The scene is wider than it needs to be (the picture sits on its right), so it is sized by its
+              height and shifted until the robot is in the middle. */}
+          <div className="hidden md:block lg:hidden relative w-full h-[min(80vw,640px)] mt-6 overflow-hidden pointer-events-none">
+            <div className="absolute top-0 left-1/2 h-full aspect-[1717/916] -translate-x-[76%] [container-type:size]">
+              <AboutScene3D />
+            </div>
           </div>
 
         </div>
       </section>
 
       {/* SECTION 2 — WHAT WE STAND FOR (Dark) */}
-      <section ref={s2Ref} className="py-20 md:py-32 bg-[#0F172A] relative px-6 overflow-hidden">
+      <section ref={s2Ref} className="py-16 md:py-24 bg-[#0F172A] relative px-6 overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
@@ -182,12 +186,12 @@ export default function AboutUs() {
             initial={{ opacity: 0, y: 20 }}
             animate={s2InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="text-sm font-bold tracking-widest text-cyan-400 uppercase mb-16 text-center md:text-left"
+            className="text-sm font-bold tracking-widest text-cyan-400 uppercase mb-12 text-center"
           >
             WHAT WE STAND FOR
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Card 1 */}
             <motion.div initial={{ opacity: 0, y: 40 }} animate={s2InView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.15 }}>
               <TiltCard className="h-full">
@@ -246,13 +250,13 @@ export default function AboutUs() {
       </section>
 
       {/* SECTION 3 — BY THE NUMBERS (Light) */}
-      <section ref={s3Ref} className="py-20 md:py-32 bg-[#F8FAFC] px-6">
+      <section ref={s3Ref} className="py-16 md:py-24 bg-[#F8FAFC] px-6">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={s3InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="text-sm font-semibold tracking-widest text-gray-500 uppercase mb-16 text-center"
+            className="text-sm font-bold tracking-widest text-gray-500 uppercase mb-12 text-center"
           >
             BY THE NUMBERS
           </motion.div>
@@ -287,12 +291,12 @@ export default function AboutUs() {
       </section>
 
       {/* SECTION 4 — OUR JOURNEY / MILESTONES (Dark) */}
-      <section className="py-20 md:py-32 bg-[#0F172A] px-6 text-white overflow-hidden relative">
+      <section className="py-16 md:py-24 bg-[#0F172A] px-6 text-white overflow-hidden relative">
         {/* Subtle background glow */}
         <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10">
-          <div className="mb-20 md:mb-32 text-center md:text-left">
+          <div className="mb-14 md:mb-16 text-center">
             <div className="text-sm font-bold tracking-widest text-cyan-400 uppercase mb-4">OUR JOURNEY</div>
             <h2 className="text-3xl md:text-[44px] font-bold text-white leading-tight">From an Idea to an <br className="hidden md:block" /> Enterprise Platform</h2>
           </div>
@@ -301,7 +305,7 @@ export default function AboutUs() {
 
             {/* Desktop Horizontal Line */}
             <motion.div
-              className="hidden md:block absolute h-1 left-[5%] right-[5%] top-[24px] origin-left bg-gradient-to-r from-blue-600 via-orange-500 to-cyan-500 rounded-full"
+              className="hidden md:block absolute h-1 left-[12.5%] right-[12.5%] top-[38px] origin-left bg-gradient-to-r from-blue-600 via-orange-500 to-cyan-500 rounded-full"
               style={{ scaleX: scrollYProgress }}
             />
             {/* Mobile Vertical Line */}
@@ -311,7 +315,7 @@ export default function AboutUs() {
             />
 
             {/* Background track line */}
-            <div className="hidden md:block absolute h-1 left-[5%] right-[5%] top-[24px] bg-slate-800 rounded-full -z-10" />
+            <div className="hidden md:block absolute h-1 left-[12.5%] right-[12.5%] top-[38px] bg-slate-800 rounded-full -z-10" />
             <div className="md:hidden absolute w-1 top-[10px] bottom-[10px] left-[15px] bg-slate-800 rounded-full -z-10" />
 
             {[
@@ -333,13 +337,13 @@ export default function AboutUs() {
       </section>
 
       {/* SECTION 5 — THE TEAM (Light) */}
-      <section ref={s5Ref} className="py-20 md:py-32 bg-[#F8FAFC] px-6">
-        <div className="max-w-[1200px] mx-auto">
+      <section ref={s5Ref} className="py-16 md:py-24 bg-[#F8FAFC] px-6">
+        <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={s5InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="text-sm font-semibold tracking-widest text-blue-600 uppercase mb-4 text-center"
+            className="text-sm font-bold tracking-widest text-blue-600 uppercase mb-4 text-center"
           >
             THE TEAM
           </motion.div>
@@ -347,159 +351,57 @@ export default function AboutUs() {
             initial={{ opacity: 0, y: 20 }}
             animate={s5InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl md:text-[44px] font-bold text-slate-900 mb-16 text-center leading-tight"
+            className="text-3xl md:text-[44px] font-bold text-slate-900 mb-12 text-center leading-tight"
           >
             The People Behind Zappcode
           </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-            {/* Card 1: Founder/Mentor */}
-            <motion.div initial={{ opacity: 0, y: 40 }} animate={s5InView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 }} className="h-full">
-              <TiltCard className="h-full">
-                <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] hover:-translate-y-1 relative group">
-
-                  {/* Top Half: Image */}
-                  <div className="relative h-[220px] w-full overflow-hidden bg-blue-50/50">
-                    {/* Top-left Icon */}
-                    <div className="absolute top-4 left-4 w-8 h-8 bg-white/95 backdrop-blur-md rounded-lg flex items-center justify-center shadow-sm z-10">
-                      <Crown className="w-4 h-4 text-blue-600" strokeWidth={2.5} />
-                    </div>
-
-                    <img src={founderImg} alt="Sanjog Meshram" loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-
-                    {/* Fade to white gradient at the bottom of the image */}
-                    <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent" />
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {[
+              { name: 'Sanjog Meshram', role: 'Founder & CEO', image: founderImg, alt: 'Sanjog Meshram', position: 'object-top', tone: '#2563EB', RoleIcon: Crown, text: "Guiding the vision, strategy, and execution behind Zappcode's mission to democratize AI for every enterprise.", FactIcon: Star, fact: '10+ Years in Tech Leadership', sub: 'Founder & CEO. Builder. Visionary.' },
+              { name: 'Engineering Team', role: 'AI & Platform', image: enggTeamImg, alt: 'Engineering Team', position: 'object-center', tone: '#EA580C', RoleIcon: Code, text: 'Building robust AI platforms and models that turn complex data into real-time business intelligence.', FactIcon: Users, fact: 'Experts in ML, Data & Cloud', sub: 'Scalable. Reliable. Future-ready.' },
+              { name: 'Product Team', role: 'Design & Research', image: productTeamImg, alt: 'Product Team', position: 'object-center', tone: '#0E8FA0', RoleIcon: PenTool, text: 'Crafting intuitive experiences that simplify complex workflows and empower every decision.', FactIcon: Lightbulb, fact: 'Human-Centered Design', sub: 'Intuitive. Impactful. Engaging.' },
+            ].map((person, i) => (
+              <motion.li
+                key={person.name}
+                initial={{ opacity: 0, y: 30 }}
+                animate={s5InView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.2 + i * 0.15, duration: 0.6 }}
+                className={`flex ${i === 2 ? 'md:max-lg:col-span-2 md:max-lg:mx-auto md:max-lg:w-[calc(50%-1rem)]' : ''}`}
+              >
+                {/* Only the shadow, the border and a slow zoom of the photo change on hover. The card itself stays put. */}
+                <article
+                  className="group flex w-full flex-col rounded-[28px] border-2 bg-white p-3 transition-[box-shadow,border-color] duration-500 hover:shadow-[0_18px_40px_rgba(15,23,42,0.1)]"
+                  style={{ borderColor: `${person.tone}2E`, '--tone': person.tone } as React.CSSProperties}
+                >
+                  <div className="relative h-[230px] w-full overflow-hidden rounded-[20px]" style={{ background: `${person.tone}12` }}>
+                    <img src={person.image} alt={person.alt} loading="lazy" className={`h-full w-full object-cover ${person.position} transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]`} />
+                    <span className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 shadow-sm backdrop-blur-md">
+                      <person.RoleIcon className="h-[18px] w-[18px]" style={{ color: person.tone }} strokeWidth={2.4} aria-hidden="true" />
+                    </span>
                   </div>
 
-                  {/* Badge */}
-                  <div className="absolute top-[220px] left-5 -translate-y-1/2 w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold border-[3px] border-white shadow-sm z-20">
-                    SM
-                  </div>
-
-                  {/* Bottom Half: Content */}
-                  <div className="px-5 pt-7 pb-4 flex flex-col flex-1 bg-white relative z-10 text-left">
-                    <h3 className="text-[17px] font-bold text-slate-900">Sanjog Meshram</h3>
-                    <div className="text-[10px] font-bold text-blue-600 uppercase tracking-wider mt-0.5">Founder & CEO</div>
-                    <div className="w-5 h-[2px] bg-blue-600 rounded-full mt-2 mb-2" />
-
-                    <p className="text-slate-600 text-[12px] leading-relaxed flex-1">
-                      Guiding the vision, strategy, and execution behind Zappcode's mission to democratize AI for every enterprise.
+                  <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
+                    <p className="mb-3 inline-flex w-fit items-center rounded-full px-3 py-1 text-[11.5px] font-bold uppercase tracking-wider" style={{ color: person.tone, background: `${person.tone}14` }}>
+                      {person.role}
                     </p>
+                    <h3 className="text-[21px] font-bold leading-tight text-slate-900">{person.name}</h3>
+                    <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-slate-600">{person.text}</p>
 
-                    {/* Footer Box */}
-                    <div className="mt-3 bg-slate-50 rounded-xl py-2 px-2.5 flex items-center gap-2.5 border border-slate-100">
-                      <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
-                        <Star className="w-3.5 h-3.5 fill-white" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-slate-800 text-[10px] font-semibold">10+ Years in Tech Leadership</span>
-                        <span className="text-slate-500 text-[9px]">Founder & CEO
-                          . Builder. Visionary.</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            </motion.div>
-
-            {/* Card 2: Engineering Team */}
-            <motion.div initial={{ opacity: 0, y: 40 }} animate={s5InView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.35 }} className="h-full">
-              <TiltCard className="h-full">
-                <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] hover:-translate-y-1 relative group">
-
-                  {/* Top Half: Image */}
-                  <div className="relative h-[220px] w-full overflow-hidden bg-orange-50/50">
-                    {/* Top-left Icon */}
-                    <div className="absolute top-4 left-4 w-8 h-8 bg-white/95 backdrop-blur-md rounded-lg flex items-center justify-center shadow-sm z-10">
-                      <Code className="w-4 h-4 text-[#ff6b00]" strokeWidth={2.5} />
-                    </div>
-
-                    <img src={enggTeamImg} alt="Engineering Team" loading="lazy" className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
-
-                    {/* Fade to white gradient at the bottom of the image */}
-                    <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent" />
-                  </div>
-
-                  {/* Badge */}
-                  <div className="absolute top-[220px] left-5 -translate-y-1/2 w-11 h-11 rounded-full bg-[#ff6b00] text-white flex items-center justify-center text-sm font-bold border-[3px] border-white shadow-sm z-20">
-                    ET
-                  </div>
-
-                  {/* Bottom Half: Content */}
-                  <div className="px-5 pt-7 pb-4 flex flex-col flex-1 bg-white relative z-10 text-left">
-                    <h3 className="text-[17px] font-bold text-slate-900">Engineering Team</h3>
-                    <div className="text-[10px] font-bold text-[#ff6b00] uppercase tracking-wider mt-0.5">AI & PLATFORM</div>
-                    <div className="w-5 h-[2px] bg-[#ff6b00] rounded-full mt-2 mb-2" />
-
-                    <p className="text-slate-600 text-[12px] leading-relaxed flex-1">
-                      Building robust AI platforms and models that turn complex data into real-time business intelligence.
-                    </p>
-
-                    {/* Footer Box */}
-                    <div className="mt-3 bg-orange-50/50 rounded-xl py-2 px-2.5 flex items-center gap-2.5 border border-orange-100">
-                      <div className="w-7 h-7 rounded-full bg-[#ff6b00] text-white flex items-center justify-center shrink-0">
-                        <Users className="w-3.5 h-3.5 fill-white" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-[#ff6b00] text-[10px] font-semibold">Experts in ML, Data & Cloud</span>
-                        <span className="text-slate-600 text-[9px]">Scalable. Reliable. Future-ready.</span>
+                    <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white" style={{ background: person.tone, boxShadow: `0 8px 18px ${person.tone}4D` }}>
+                        <person.FactIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-[13.5px] font-semibold text-slate-900">{person.fact}</p>
+                        <p className="text-[12px] text-slate-500">{person.sub}</p>
                       </div>
                     </div>
                   </div>
-                </div>
-              </TiltCard>
-            </motion.div>
-
-            {/* Card 3: Product Team */}
-            <motion.div initial={{ opacity: 0, y: 40 }} animate={s5InView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.5 }} className="h-full">
-              <TiltCard className="h-full">
-                <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] hover:-translate-y-1 relative group">
-
-                  {/* Top Half: Image */}
-                  <div className="relative h-[220px] w-full overflow-hidden bg-teal-50/50">
-                    {/* Top-left Icon */}
-                    <div className="absolute top-4 left-4 w-8 h-8 bg-white/95 backdrop-blur-md rounded-lg flex items-center justify-center shadow-sm z-10">
-                      <PenTool className="w-4 h-4 text-[#00a8b5]" strokeWidth={2.5} />
-                    </div>
-
-                    <img src={productTeamImg} alt="Product Team" loading="lazy" className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
-
-                    {/* Fade to white gradient at the bottom of the image */}
-                    <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent" />
-                  </div>
-
-                  {/* Badge */}
-                  <div className="absolute top-[220px] left-5 -translate-y-1/2 w-11 h-11 rounded-full bg-[#00a8b5] text-white flex items-center justify-center text-sm font-bold border-[3px] border-white shadow-sm z-20">
-                    PT
-                  </div>
-
-                  {/* Bottom Half: Content */}
-                  <div className="px-5 pt-7 pb-4 flex flex-col flex-1 bg-white relative z-10 text-left">
-                    <h3 className="text-[17px] font-bold text-slate-900">Product Team</h3>
-                    <div className="text-[10px] font-bold text-[#00a8b5] uppercase tracking-wider mt-0.5">DESIGN & RESEARCH</div>
-                    <div className="w-5 h-[2px] bg-[#00a8b5] rounded-full mt-2 mb-2" />
-
-                    <p className="text-slate-600 text-[12px] leading-relaxed flex-1">
-                      Crafting intuitive experiences that simplify complex workflows and empower every decision.
-                    </p>
-
-                    {/* Footer Box */}
-                    <div className="mt-3 bg-[#00a8b5]/10 rounded-xl py-2 px-2.5 flex items-center gap-2.5 border border-[#00a8b5]/20">
-                      <div className="w-7 h-7 rounded-full bg-[#00a8b5] text-white flex items-center justify-center shrink-0">
-                        <Lightbulb className="w-3.5 h-3.5 fill-white" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-[#00a8b5] text-[10px] font-semibold">Human-Centered Design</span>
-                        <span className="text-slate-600 text-[9px]">Intuitive. Impactful. Engaging.</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            </motion.div>
-
-          </div>
+                </article>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

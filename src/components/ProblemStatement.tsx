@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, type Variants } from 'framer-motion';
 import { TrendingDown, Package, Clock, Cpu, ShieldCheck, Activity } from 'lucide-react';
 
 function useCountUp(target: number, active: boolean, suffix = '', prefix = '') {
@@ -24,9 +24,15 @@ function useCountUp(target: number, active: boolean, suffix = '', prefix = '') {
 }
 
 const stats = [
-    { value: 73, suffix: '%', label: 'Forecasts turn out wrong', icon: TrendingDown },
-    { value: 2.3, suffix: 'Cr', prefix: '₹', label: 'Lost every year, per product', icon: Package },
-    { value: 4.7, suffix: ' days', label: 'Time taken to react to a market change', icon: Clock },
+    { value: 73, suffix: '%', label: 'Forecasts turn out wrong', icon: TrendingDown, tone: '#2563EB', deep: '#1D4ED8' },
+    { value: 2.3, suffix: 'Cr', prefix: '₹', label: 'Lost every year, per product', icon: Package, tone: '#EA580C', deep: '#C2410C' },
+    { value: 4.7, suffix: ' days', label: 'Time taken to react to a market change', icon: Clock, tone: '#9333EA', deep: '#7E22CE' },
+];
+
+const tags = [
+    { icon: Cpu, text: 'AI-Powered Planning', tone: '#2563EB' },
+    { icon: ShieldCheck, text: 'Enterprise Ready', tone: '#EA580C' },
+    { icon: Activity, text: 'Real-Time Signals', tone: '#9333EA' },
 ];
 
 const containerVariants = {
@@ -34,7 +40,7 @@ const containerVariants = {
     visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
 };
 
-const cardVariants: any = {
+const cardVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] } }
 };
@@ -47,11 +53,11 @@ export default function ProblemStatement() {
         <section 
             ref={ref} 
             id="problem" 
-            className="relative pt-16 md:pt-24 pb-8 md:pb-12"
+            className="relative pt-16 md:pt-20"
             style={{ background: 'var(--color-light-bg)' }}
         >
             <div className="relative z-10 max-w-[1200px] mx-auto" style={{ padding: '0 clamp(24px, 5vw, 64px)' }}>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-stretch">
                     
                     {/* Left — Content */}
                     <motion.div
@@ -78,9 +84,9 @@ export default function ProblemStatement() {
                         <h2
                             style={{
                                 fontFamily: "'DM Serif Display', serif",
-                                fontSize: 'clamp(2.5rem, 4vw, 3rem)',
+                                fontSize: 'clamp(1.9rem, 3.8vw, 3.25rem)',
                                 color: '#0F172A', 
-                                lineHeight: 1.15,
+                                lineHeight: 1.1,
                                 marginBottom: '24px',
                                 fontWeight: 700,
                                 letterSpacing: '-0.02em'
@@ -94,40 +100,28 @@ export default function ProblemStatement() {
                                 fontSize: 'clamp(16px, 1.5vw, 17px)', 
                                 color: '#64748B', 
                                 lineHeight: 1.7, 
-                                maxWidth: '480px'
+                                maxWidth: '520px'
                             }}
                         >
                             Many businesses still plan using spreadsheets and old reports. By the time they notice a problem, it's already too late &mdash; leading to lost sales, wasted stock, and missed opportunities.
                         </p>
 
-                        <div className="mt-8 mb-4 border-l-2 pl-4 py-1" style={{ borderColor: 'var(--color-cyan)' }}>
+                        <div className="mt-8 mb-4 max-w-[520px] border-l-2 pl-4 py-1" style={{ borderColor: 'var(--color-cyan)' }}>
                             <p style={{ fontStyle: 'italic', color: 'var(--color-text-gray)', fontSize: '15px' }}>
                                 "Nearly 9 out of 10 companies still can't predict demand accurately."
                             </p>
                         </div>
 
-                        <div className="flex flex-row items-center gap-2 mt-6 whitespace-nowrap overflow-x-auto hide-scrollbar" style={{ background: '#FFFFFF', padding: '10px 16px', borderRadius: '50px', border: '1px solid rgba(0,0,0,0.05)', display: 'inline-flex', maxWidth: '100%' }}>
-                            <div className="flex items-center gap-2">
-                                <div style={{ background: 'rgba(37,99,235,0.1)', padding: '4px', borderRadius: '50%', color: 'var(--color-blue)' }}>
-                                    <Cpu size={14} />
-                                </div>
-                                <span style={{ fontSize: '12.5px', color: 'var(--color-text-gray)', fontWeight: 500 }}>AI-Powered Planning</span>
-                            </div>
-                            <div style={{ width: '1px', height: '16px', background: '#E2E8F0', margin: '0 2px' }} />
-                            <div className="flex items-center gap-2">
-                                <div style={{ background: 'rgba(37,99,235,0.1)', padding: '4px', borderRadius: '50%', color: 'var(--color-blue)' }}>
-                                    <ShieldCheck size={14} />
-                                </div>
-                                <span style={{ fontSize: '12.5px', color: 'var(--color-text-gray)', fontWeight: 500 }}>Enterprise Ready</span>
-                            </div>
-                            <div style={{ width: '1px', height: '16px', background: '#E2E8F0', margin: '0 2px' }} />
-                            <div className="flex items-center gap-2">
-                                <div style={{ background: 'rgba(37,99,235,0.1)', padding: '4px', borderRadius: '50%', color: 'var(--color-blue)' }}>
-                                    <Activity size={14} />
-                                </div>
-                                <span style={{ fontSize: '12.5px', color: 'var(--color-text-gray)', fontWeight: 500 }}>Real-Time Signals</span>
-                            </div>
-                        </div>
+                        <ul className="mt-6 grid max-w-[520px] gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-3 sm:flex sm:items-center sm:justify-between sm:gap-2 lg:grid lg:gap-3 xl:flex xl:gap-2">
+                            {tags.map(({ icon: Icon, text, tone }) => (
+                                <li key={text} className="flex items-center gap-1.5 whitespace-nowrap">
+                                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: `${tone}14`, color: tone }}>
+                                        <Icon size={13} aria-hidden="true" />
+                                    </span>
+                                    <span className="text-[12.5px] font-semibold text-slate-700">{text}</span>
+                                </li>
+                            ))}
+                        </ul>
                     </motion.div>
 
                     {/* Right — Stats Cards */}
@@ -136,10 +130,10 @@ export default function ProblemStatement() {
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
-                        className="flex flex-col gap-4"
+                        className="flex flex-col gap-5"
                     >
-                        {stats.map((stat, i) => (
-                            <StatCard key={stat.label} stat={stat} index={i} inView={inView} />
+                        {stats.map((stat) => (
+                            <StatCard key={stat.label} stat={stat} inView={inView} />
                         ))}
                     </motion.div>
 
@@ -149,69 +143,37 @@ export default function ProblemStatement() {
     );
 }
 
-function StatCard({ stat, index, inView }: { stat: (typeof stats)[number]; index: number; inView: boolean }) {
+function StatCard({ stat, inView }: { stat: (typeof stats)[number]; inView: boolean }) {
     const display = useCountUp(stat.value, inView, stat.suffix, stat.prefix || '');
     const Icon = stat.icon;
-    
-    const colors = ['var(--color-blue)', 'var(--color-orange)', 'var(--color-cyan)'];
-    const accentColor = colors[index % colors.length];
+    const { tone, deep } = stat;
 
     return (
         <motion.div
             variants={cardVariants}
-            whileHover={{ scale: 1.02, y: -4, boxShadow: `0 12px 40px ${accentColor}25` }}
-            className="group flex items-center justify-between transition-all duration-300 cursor-pointer"
-            style={{ 
-                background: '#FFFFFF',
-                border: `1px solid ${accentColor}1A`,
-                boxShadow: `0 4px 20px ${accentColor}0D`,
-                borderRadius: '16px',
-                padding: 'clamp(20px, 4vw, 32px) clamp(20px, 5vw, 40px)'
+            whileHover={{ y: -4, boxShadow: `0 18px 40px ${tone}33` }}
+            // Icon, figure and label line up on the same two edges in all three cards.
+            className="flex flex-1 items-center gap-5 rounded-[20px] border-2 px-6 py-5 md:gap-7 md:px-8"
+            style={{
+                background: `linear-gradient(105deg, #FFFFFF 35%, ${tone}17)`,
+                borderColor: `${tone}59`,
+                boxShadow: `0 8px 24px ${tone}14`,
             }}
         >
-            <div>
-                <div 
-                    style={{ 
-                        fontFamily: "'DM Serif Display', serif", 
-                        fontSize: '44px', 
-                        color: '#0F172A', 
-                        lineHeight: 1, 
-                        marginBottom: '8px',
-                        letterSpacing: '-0.02em'
-                    }}
+            <div
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white md:h-16 md:w-16"
+                style={{ background: `linear-gradient(145deg, ${tone}, ${deep})`, boxShadow: `0 8px 18px ${tone}59` }}
+            >
+                <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+                <div
+                    className="tabular-nums"
+                    style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(36px, 3.4vw, 48px)', color: deep, lineHeight: 1.05, letterSpacing: '-0.02em' }}
                 >
                     {display}
                 </div>
-                <p 
-                    style={{ 
-                        fontFamily: "'JetBrains Mono', monospace", 
-                        fontSize: '11px', 
-                        letterSpacing: '0.12em', 
-                        textTransform: 'uppercase', 
-                        color: '#64748B', 
-                        margin: 0,
-                        fontWeight: 600
-                    }}
-                >
-                    {stat.label}
-                </p>
-            </div>
-            
-            <div 
-                className="group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
-                style={{
-                    width: '64px',
-                    height: '64px',
-                    borderRadius: '50%',
-                    background: `radial-gradient(circle, ${accentColor}1A 0%, #FFFFFF 100%)`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: accentColor,
-                    flexShrink: 0
-                }}
-            >
-                <Icon size={28} strokeWidth={1.5} />
+                <p className="m-0 mt-1.5 text-[14px] font-medium leading-snug text-slate-600 md:text-[15px]">{stat.label}</p>
             </div>
         </motion.div>
     );
