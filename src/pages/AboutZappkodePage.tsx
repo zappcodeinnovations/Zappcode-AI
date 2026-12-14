@@ -204,7 +204,7 @@ export default function AboutZappkodePage() {
 
                     <div className="relative z-10 -mt-[100svh]">
                         <Chapter index={0}>
-                            <Title as="h1" id="about-title" text="ZappKode Solutions" size="text-[clamp(2rem,9.2vw,3.6rem)] lg:text-[clamp(2.8rem,min(6.4vw,10.5svh),5.6rem)]" />
+                            <Title as="h1" id="about-title" text="ZappKode Solutions Pvt." size="text-[clamp(2rem,9.2vw,3.6rem)] lg:text-[clamp(2.8rem,min(6.4vw,10.5svh),5.6rem)]" />
                             <Rise>
                                 <p className="font-display text-[1.25rem] lg:text-[clamp(1.5rem,min(2.8vw,4.6svh),2.4rem)] italic text-[#ffb27a]">Your idea. Our code.</p>
                             </Rise>
