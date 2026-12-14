@@ -1,40 +1,48 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Bot, Zap, ShieldCheck, Clock, ArrowRight, Check, ChevronDown, User, Mail, Building2, Factory } from 'lucide-react';
+import { X, ArrowRight, Check, ChevronDown, User, Mail, Building2, Factory, PenLine } from 'lucide-react';
 import logo from '../assets/navbar-logo.png';
 import RobotMascot from './RobotMascot';
 import ShyRobot from './ShyRobot';
+import LeadBrief from './LeadBrief';
+import type { Lead } from './LeadBrief';
 import type { ShyPose } from './ShyRobot';
-
-const perks = [
-  { icon: Bot, text: '9 AI Agents', tone: '#EA580C' },
-  { icon: Zap, text: '48h Deployment', tone: '#2563EB' },
-  { icon: ShieldCheck, text: 'Enterprise Ready', tone: '#7C3AED' },
-  { icon: Clock, text: '24/7 Support', tone: '#0E7490' },
-];
 
 const sizes = ['1-50', '51-200', '201-1000', '1000+'];
 
 const label = 'mb-1.5 block text-[13px] font-semibold text-slate-700';
 const field = (bad?: string) =>
-  `w-full rounded-xl border-2 bg-slate-50 py-2.5 pl-11 pr-3 text-[16px] text-slate-900 placeholder:text-slate-400 transition-[border-color,background-color,box-shadow] focus:bg-white focus:outline-none focus:ring-4 md:text-sm ${bad ? 'border-red-500 focus:ring-red-100' : 'border-slate-200 focus:border-blue-600 focus:ring-blue-100'}`;
-const fieldIcon = 'pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-400 peer-focus:text-blue-600';
+  `w-full rounded-xl border-2 bg-slate-50 py-2.5 pl-10 pr-3 text-[16px] text-slate-900 placeholder:text-slate-400 transition-[border-color,background-color,box-shadow] focus:bg-white focus:outline-none focus:ring-4 md:text-sm ${bad ? 'border-red-500 focus:ring-red-100' : 'border-slate-200 focus:border-blue-600 focus:ring-blue-100'}`;
+const textFields = [
+  { name: 'name', text: 'Name *', type: 'text', hint: 'John Doe', auto: 'name', Icon: User },
+  { name: 'email', text: 'Work Email *', type: 'email', hint: 'john@company.com', auto: 'email', Icon: Mail },
+  { name: 'company', text: 'Company Name *', type: 'text', hint: 'Company Ltd.', auto: 'organization', Icon: Building2 },
+] as const;
+type Required = (typeof textFields)[number]['name'];
+
+/** What is wrong with a required field, worded as what to do about it. */
+const problem = (name: Required, value: string) => {
+  const v = value.trim();
+  if (name === 'name') return v ? undefined : 'Enter your name';
+  if (name === 'company') return v ? undefined : 'Enter your company name';
+  if (!v) return 'Enter your work email';
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? undefined : 'Enter an email like name@company.com';
+};
+
+// each part of the form arrives a beat after the one above it
+const arrive = (order: number) => ({ animationDelay: `${120 + order * 45}ms` });
+
+const fieldIcon = 'pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-400 peer-focus:text-blue-600';
 const gradientButton = 'bg-gradient-brand flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3.5 font-bold text-white shadow-[0_12px_28px_rgba(37,99,235,0.28)] transition-shadow hover:shadow-[0_16px_36px_rgba(37,99,235,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
 const bubble = 'absolute -top-8 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-2xl rounded-bl-none border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 shadow-[0_8px_22px_rgba(15,23,42,0.16)] sm:left-auto sm:-top-3 sm:translate-x-0';
 
 export default function LeadCaptureModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [viewState, setViewState] = useState<'form' | 'success' | 'exit-intent'>('form');
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    industry: '',
-    size: '',
-    challenge: '',
-  });
+  const [formData, setFormData] = useState<Lead>({ name: '', email: '', company: '', industry: '', otherIndustry: '', size: '', challenge: '' });
   const [shyPose, setShyPose] = useState<ShyPose | null>(null); // held while a choice is hovered
-  const [errors, setErrors] = useState<{ name?: string; email?: string; company?: string }>({});
+  const [errors, setErrors] = useState<Partial<Record<Required, string>>>({});
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const hasBeenShown = sessionStorage.getItem('zappcode_modal_shown');
@@ -72,17 +80,33 @@ export default function LeadCaptureModal() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const before = document.activeElement as HTMLElement | null;
+    panel.current?.focus({ preventScroll: true });
+    return () => before?.focus({ preventScroll: true });
+  }, [isOpen]);
+
+  const keepFocus = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Tab' || !panel.current) return;
+    const stops = [...panel.current.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href]')].filter((el) => el.offsetParent);
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const at = document.activeElement;
+    if (e.shiftKey && (at === first || at === panel.current)) { e.preventDefault(); last?.focus(); }
+    else if (!e.shiftKey && at === last) { e.preventDefault(); first?.focus(); }
+  };
+
   const validateForm = () => {
-    const newErrors: { name?: string; email?: string; company?: string } = {};
-    if (!formData.name.trim()) newErrors.name = 'Name is required';
-    if (!formData.email.trim()) {
-      newErrors.email = 'Work Email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address';
+    const found: Partial<Record<Required, string>> = {};
+    for (const { name } of textFields) {
+      const wrong = problem(name, formData[name]);
+      if (wrong) found[name] = wrong;
     }
-    if (!formData.company.trim()) newErrors.company = 'Company Name is required';
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    setErrors(found);
+    const first = textFields.find((f) => found[f.name]);
+    if (first) document.getElementById(`lead-${first.name}`)?.focus();
+    return !first;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -101,6 +125,9 @@ export default function LeadCaptureModal() {
     }
   };
 
+  const ready = textFields.every((f) => !problem(f.name, formData[f.name]));
+  const sizeAt = sizes.indexOf(formData.size);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -109,7 +136,13 @@ export default function LeadCaptureModal() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-headline"
+          onKeyDown={keepFocus}
         >
+          <style>{`
+            @keyframes lead-in { from { opacity: 0; transform: translateY(10px); } }
+            .lead-in { animation: lead-in 420ms cubic-bezier(0.23,1,0.32,1) backwards; }
+            @media (prefers-reduced-motion: reduce) { .lead-in { animation: none; } }
+          `}</style>
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -122,11 +155,13 @@ export default function LeadCaptureModal() {
 
           {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            ref={panel}
+            tabIndex={-1}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative flex max-h-[95vh] w-full max-w-[960px] flex-col overflow-hidden rounded-[28px] bg-white text-slate-900 shadow-[0_30px_80px_rgba(15,23,42,0.35)] [color-scheme:light] md:max-h-[92vh]"
+            exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.18 } }}
+            transition={{ duration: 0.32, ease: [0.23, 1, 0.32, 1] }}
+            className="relative flex outline-none max-h-[95vh] w-full max-w-[960px] flex-col overflow-hidden rounded-[28px] bg-white text-slate-900 shadow-[0_30px_80px_rgba(15,23,42,0.35)] [color-scheme:light] md:max-h-[92vh]"
           >
             <div aria-hidden="true" className="bg-gradient-brand h-1.5 shrink-0" />
 
@@ -141,34 +176,18 @@ export default function LeadCaptureModal() {
 
             <div className="custom-scrollbar flex min-h-0 flex-col overflow-y-auto overflow-x-hidden rounded-b-[28px] md:flex-row">
               {/* LEFT COLUMN (Hidden on Mobile) */}
-              <div className="hidden shrink-0 flex-col justify-between bg-[#F4F7FF] bg-[radial-gradient(22rem_18rem_at_0%_0%,rgba(249,115,22,0.16),transparent),radial-gradient(24rem_20rem_at_100%_100%,rgba(37,99,235,0.18),transparent)] p-9 md:flex md:w-[44%]">
-                <div>
-                  <img src={logo} alt="Zappcode AI" className="-ml-2 mb-6 h-14 object-contain" />
-                  <h2 className="font-display text-[2.35rem] leading-[1.12]">
+              <div className="relative hidden shrink-0 flex-col justify-center bg-[#F4F7FF] p-9 md:flex md:w-[44%]">
+                <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(#DBE5FF_1px,transparent_1px),linear-gradient(90deg,#DBE5FF_1px,transparent_1px)] bg-[size:32px_32px] opacity-70 [mask-image:linear-gradient(160deg,black,transparent_70%)]" />
+                <div className="relative">
+                  <img src={logo} alt="Zappcode AI" className="-ml-2 mb-5 h-14 object-contain" />
+                  <h2 className="font-display text-balance text-[2.05rem] leading-[1.14]">
                     Let's Build Your <span className="text-gradient-brand">AI Advantage</span> Together
                   </h2>
-                  <p className="mt-4 text-pretty text-[15px] leading-relaxed text-slate-600">
+                  <p className="mt-3 text-pretty text-[14px] leading-relaxed text-slate-600 [@media(max-height:760px)]:hidden">
                     Share your business challenge with us and our team will show you exactly how Zappcode's AI agents can help.
                   </p>
+                  <LeadBrief lead={formData} ready={ready} />
                 </div>
-
-                <ul className="mt-7 grid grid-cols-2 gap-3">
-                  {perks.map((perk, idx) => (
-                    <motion.li
-                      key={perk.text}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.25 + idx * 0.08 }}
-                      className="rounded-2xl border-2 bg-white p-3"
-                      style={{ borderColor: `${perk.tone}33` }}
-                    >
-                      <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full text-white" style={{ background: perk.tone, boxShadow: `0 8px 18px ${perk.tone}55` }}>
-                        <perk.icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                      </span>
-                      <span className="block text-[13px] font-bold leading-snug">{perk.text}</span>
-                    </motion.li>
-                  ))}
-                </ul>
               </div>
 
               {/* RIGHT COLUMN */}
@@ -188,38 +207,41 @@ export default function LeadCaptureModal() {
                       transition={{ duration: 0.3 }}
                       className="w-full"
                     >
-                      <h3 id="modal-headline" className="mb-5 pr-12 font-display text-[1.7rem] leading-tight sm:text-[2rem]">
+                      <h3 id="modal-headline" className="lead-in mb-5 pr-12 font-display text-[1.7rem] leading-tight sm:text-[2rem]" style={arrive(0)}>
                         Book a Free Consultation
                       </h3>
 
-                      <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
-                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                          {([
-                            { name: 'name', text: 'Name *', type: 'text', hint: 'John Doe', auto: 'name', Icon: User },
-                            { name: 'email', text: 'Work Email *', type: 'email', hint: 'john@company.com', auto: 'email', Icon: Mail },
-                            { name: 'company', text: 'Company Name *', type: 'text', hint: 'Company Ltd.', auto: 'organization', Icon: Building2 },
-                          ] as const).map(({ name, text, type, hint, auto, Icon }) => (
-                            <div key={name}>
-                              <label htmlFor={`lead-${name}`} className={label}>{text}</label>
-                              <div className="relative">
-                                <input
-                                  id={`lead-${name}`}
-                                  type={type}
-                                  name={name}
-                                  autoComplete={auto}
-                                  value={formData[name]}
-                                  onChange={handleInputChange}
-                                  aria-invalid={!!errors[name]}
-                                  aria-describedby={errors[name] ? `lead-${name}-error` : undefined}
-                                  className={`peer ${field(errors[name])}`}
-                                  placeholder={hint}
-                                />
-                                <Icon className={fieldIcon} aria-hidden="true" />
+                      <form onSubmit={handleSubmit} noValidate>
+                        <div className="grid grid-cols-1 gap-x-3.5 sm:grid-cols-2">
+                          {textFields.map(({ name, text, type, hint, auto, Icon }, i) => {
+                            const done = !errors[name] && !problem(name, formData[name]);
+                            return (
+                              <div key={name} className="lead-in" style={arrive(1 + i)}>
+                                <label htmlFor={`lead-${name}`} className={label}>{text}</label>
+                                <div className="relative">
+                                  <input
+                                    id={`lead-${name}`}
+                                    type={type}
+                                    name={name}
+                                    required
+                                    autoComplete={auto}
+                                    value={formData[name]}
+                                    onChange={handleInputChange}
+                                    onBlur={() => setErrors((prev) => ({ ...prev, [name]: problem(name, formData[name]) }))}
+                                    aria-invalid={!!errors[name]}
+                                    aria-describedby={errors[name] ? `lead-${name}-error` : undefined}
+                                    className={`peer !pr-9 ${field(errors[name])}`}
+                                    placeholder={hint}
+                                  />
+                                  <Icon className={fieldIcon} aria-hidden="true" />
+                                  <Check size={17} strokeWidth={3} aria-hidden="true" className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-emerald-600 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${done ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`} />
+                                </div>
+                                {/* the line is always there, so a message never pushes the form about */}
+                                <p id={`lead-${name}-error`} role="alert" className="min-h-[20px] pt-0.5 text-[12px] font-medium text-red-600">{errors[name]}</p>
                               </div>
-                              {errors[name] && <p id={`lead-${name}-error`} className="mt-1 text-[12px] font-medium text-red-600">{errors[name]}</p>}
-                            </div>
-                          ))}
-                          <div>
+                            );
+                          })}
+                          <div className="lead-in" style={arrive(4)}>
                             <label htmlFor="lead-industry" className={label}>Industry</label>
                             <div className="relative">
                               <select
@@ -241,11 +263,32 @@ export default function LeadCaptureModal() {
                               <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
                             </div>
                           </div>
+                          {formData.industry === 'Other' && (
+                            <div className="lead-in mb-5 max-sm:mt-4 sm:col-span-2">
+                              <label htmlFor="lead-other-industry" className={label}>
+                                Which industry? <span className="font-medium text-slate-500">(Optional)</span>
+                              </label>
+                              <div className="relative">
+                                <input
+                                  id="lead-other-industry"
+                                  type="text"
+                                  name="otherIndustry"
+                                  value={formData.otherIndustry}
+                                  onChange={handleInputChange}
+                                  className={`peer ${field()}`}
+                                  placeholder="For example, logistics or healthcare"
+                                />
+                                <PenLine className={fieldIcon} aria-hidden="true" />
+                              </div>
+                            </div>
+                          )}
                         </div>
 
-                        <fieldset>
+                        <fieldset className="lead-in" style={arrive(5)}>
                           <legend className={label}>Company Size</legend>
-                          <div className="grid grid-cols-4 gap-2">
+                          <div className="relative grid grid-cols-4 rounded-full border-2 border-slate-200 bg-slate-50 p-1">
+                            {/* the choice slides from one size to the next */}
+                            <span aria-hidden="true" className={`absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/4)] rounded-full bg-blue-600 shadow-[0_6px_14px_rgba(37,99,235,0.35)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none ${sizeAt < 0 ? 'opacity-0' : 'opacity-100'}`} style={{ transform: `translateX(${Math.max(sizeAt, 0) * 100}%)` }} />
                             {sizes.map((size) => (
                               <button
                                 key={size}
@@ -253,7 +296,7 @@ export default function LeadCaptureModal() {
                                 aria-pressed={formData.size === size}
                                 aria-label={`${size} employees`}
                                 onClick={() => setFormData((prev) => ({ ...prev, size: prev.size === size ? '' : size }))}
-                                className={`cursor-pointer rounded-full border-2 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${formData.size === size ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300'}`}
+                                className={`relative cursor-pointer rounded-full py-2 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${formData.size === size ? 'text-white' : 'text-slate-600 hover:text-blue-700'}`}
                               >
                                 {size}
                               </button>
@@ -261,7 +304,7 @@ export default function LeadCaptureModal() {
                           </div>
                         </fieldset>
 
-                        <div>
+                        <div className="lead-in mt-4" style={arrive(6)}>
                           <label htmlFor="lead-challenge" className={label}>
                             What's your biggest supply chain challenge? <span className="font-medium text-slate-500">(Optional)</span>
                           </label>
@@ -276,11 +319,12 @@ export default function LeadCaptureModal() {
                           />
                         </div>
 
-                        <motion.button type="submit" whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.98 }} className={gradientButton}>
-                          Get My Free Consultation <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                        </motion.button>
-
-                        <p className="text-center text-[12px] text-slate-500">No spam. We respect your privacy.</p>
+                        <div className="lead-in mt-4" style={arrive(7)}>
+                          <button type="submit" className={`group ${gradientButton} transition-transform duration-150 active:scale-[0.98]`}>
+                            Get My Free Consultation <ArrowRight className="h-5 w-5 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1" aria-hidden="true" />
+                          </button>
+                          <p className="mt-3 text-center text-[12px] text-slate-500">No spam. We respect your privacy.</p>
+                        </div>
                       </form>
                     </motion.div>
                   )}

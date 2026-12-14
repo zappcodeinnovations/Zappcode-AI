@@ -37,6 +37,7 @@ const navColumns = [
     color: 'text-orange-500',
     links: [
       { label: 'About Us', path: '/about', isRouter: true },
+      { label: 'ZappKode Solutions', path: '/about-zappkode', isRouter: true },
       { label: 'Contact', path: '/contact', isRouter: true },
       { label: 'Blog', path: '#', isRouter: false },
       { label: 'Careers', path: '#', isRouter: false },
@@ -76,7 +77,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             {/* The logo file has empty space around it, so negative margins line it up with the text. */}
-            <img src={footerLogo} alt="Zappcode AI" className="-ml-[11px] -mt-[18px] -mb-[20px] w-[140px]" />
+            <img src={footerLogo} alt="Zappcode AI" loading="lazy" decoding="async" className="-ml-[11px] -mt-[18px] -mb-[20px] w-[140px]" />
             <h3 className="mb-2 text-lg font-bold leading-snug text-slate-900">
               Demand intelligence,<br />driven by <span className="text-blue-600">AI.</span>
             </h3>

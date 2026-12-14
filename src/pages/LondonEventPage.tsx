@@ -552,9 +552,11 @@ export default function LondonEventPage() {
             className="relative rounded-[28px] overflow-hidden border border-purple-500/30 bg-[#091122] shadow-[0_12px_45px_rgba(0,0,0,0.6)] mb-0"
           >
             {/* Background Image Overlay using section3.png */}
-            <div
-              className="absolute inset-0 z-0 bg-cover bg-right bg-no-repeat opacity-90"
-              style={{ backgroundImage: `url(${section3Bg})` }}
+            <img
+              src={section3Bg}
+              alt=""
+              loading="lazy" decoding="async"
+              className="absolute inset-0 z-0 h-full w-full object-cover object-right opacity-90"
             />
             {/* Dark fog gradient on left so text stays 100% crisp & readable */}
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#030712] via-[#030712]/98 lg:via-[#030712]/85 to-transparent pointer-events-none" />
@@ -810,9 +812,11 @@ export default function LondonEventPage() {
       {/* 4. LEADERSHIP / FOUNDERS SECTION ("WHO YOU'LL MEET") */}
       <section className="pt-10 pb-16 relative overflow-hidden bg-[#0B1120]">
         {/* Option B: Ultra-faint textured background image with luminosity blend */}
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-luminosity grayscale pointer-events-none"
-          style={{ backgroundImage: `url(${meetBg})` }}
+        <img
+          src={meetBg}
+          alt=""
+          loading="lazy" decoding="async"
+          className="absolute inset-0 h-full w-full object-cover opacity-10 mix-blend-luminosity grayscale pointer-events-none"
         />
 
         {/* Seamless Top & Bottom Gradient Fade Masks */}
@@ -868,7 +872,7 @@ export default function LondonEventPage() {
                   <div className="relative w-[120px] h-[120px] md:w-[130px] md:h-[130px] shrink-0 mx-auto sm:mx-0">
                     <div className={`absolute inset-[-4px] rounded-full bg-gradient-to-b ${founder.ringGradient} opacity-60 group-hover/card:opacity-100 transition-opacity duration-500`} />
                     <div className="absolute inset-[-4px] rounded-full bg-black m-[2px]" />
-                    <img src={founder.image} alt={founder.name} className="absolute inset-0 w-full h-full object-cover object-top rounded-full p-[2px]" />
+                    <img src={founder.image} alt={founder.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top rounded-full p-[2px]" />
                   </div>
 
                   <div className="flex-1 text-center sm:text-left mt-2 sm:mt-0">

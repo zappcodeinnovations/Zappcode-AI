@@ -1,10 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useSpring, useTransform, useScroll, useMotionValueEvent, MotionValue } from 'framer-motion';
-import { Target, Zap, ShieldCheck, Crown, Code, PenTool, Star, Users, Lightbulb } from 'lucide-react';
-import founderImg from '../assets/founder.png';
-import enggTeamImg from '../assets/engg-team.png';
-import productTeamImg from '../assets/product-team.png';
+import { Target, Zap, ShieldCheck } from 'lucide-react';
 import AboutScene3D from './AboutScene3D';
+import TeamStage from './about/TeamStage';
 import aboutResponsiveImg from '../assets/about-responsive.png';
 
 const StatCounter = ({ endValue, suffix = "", isFloat = false }: { endValue: number, suffix?: string, isFloat?: boolean }) => {
@@ -109,11 +107,9 @@ export default function AboutUs() {
     offset: ["start center", "end center"]
   });
 
-  const s5Ref = useRef(null);
-  const s5InView = useInView(s5Ref, { once: true, amount: 0.2 });
 
   return (
-    <div className="w-full overflow-hidden font-sans">
+    <div className="w-full overflow-clip font-sans">
       {/* SECTION 1 — HERO INTRO (Light) */}
       <section ref={s1Ref} className="relative pt-28 pb-12 md:pt-36 md:pb-20 lg:pt-40 lg:pb-24 bg-[#F8FAFC] flex flex-col lg:flex-row items-center max-md:min-h-[max(100svh,1120px)] md:min-h-[100svh] lg:min-h-[50vh] px-6 overflow-hidden">
 
@@ -337,73 +333,7 @@ export default function AboutUs() {
       </section>
 
       {/* SECTION 5 — THE TEAM (Light) */}
-      <section ref={s5Ref} className="py-16 md:py-24 bg-[#F8FAFC] px-6">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={s5InView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-sm font-bold tracking-widest text-blue-600 uppercase mb-4 text-center"
-          >
-            THE TEAM
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={s5InView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl md:text-[44px] font-bold text-slate-900 mb-12 text-center leading-tight"
-          >
-            The People Behind Zappcode
-          </motion.h2>
-
-          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {[
-              { name: 'Sanjog Meshram', role: 'Founder & CEO', image: founderImg, alt: 'Sanjog Meshram', position: 'object-top', tone: '#2563EB', RoleIcon: Crown, text: "Guiding the vision, strategy, and execution behind Zappcode's mission to democratize AI for every enterprise.", FactIcon: Star, fact: '10+ Years in Tech Leadership', sub: 'Founder & CEO. Builder. Visionary.' },
-              { name: 'Engineering Team', role: 'AI & Platform', image: enggTeamImg, alt: 'Engineering Team', position: 'object-center', tone: '#EA580C', RoleIcon: Code, text: 'Building robust AI platforms and models that turn complex data into real-time business intelligence.', FactIcon: Users, fact: 'Experts in ML, Data & Cloud', sub: 'Scalable. Reliable. Future-ready.' },
-              { name: 'Product Team', role: 'Design & Research', image: productTeamImg, alt: 'Product Team', position: 'object-center', tone: '#0E8FA0', RoleIcon: PenTool, text: 'Crafting intuitive experiences that simplify complex workflows and empower every decision.', FactIcon: Lightbulb, fact: 'Human-Centered Design', sub: 'Intuitive. Impactful. Engaging.' },
-            ].map((person, i) => (
-              <motion.li
-                key={person.name}
-                initial={{ opacity: 0, y: 30 }}
-                animate={s5InView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.2 + i * 0.15, duration: 0.6 }}
-                className={`flex ${i === 2 ? 'md:max-lg:col-span-2 md:max-lg:mx-auto md:max-lg:w-[calc(50%-1rem)]' : ''}`}
-              >
-                {/* Only the shadow, the border and a slow zoom of the photo change on hover. The card itself stays put. */}
-                <article
-                  className="group flex w-full flex-col rounded-[28px] border-2 bg-white p-3 transition-[box-shadow,border-color] duration-500 hover:shadow-[0_18px_40px_rgba(15,23,42,0.1)]"
-                  style={{ borderColor: `${person.tone}2E`, '--tone': person.tone } as React.CSSProperties}
-                >
-                  <div className="relative h-[230px] w-full overflow-hidden rounded-[20px]" style={{ background: `${person.tone}12` }}>
-                    <img src={person.image} alt={person.alt} loading="lazy" className={`h-full w-full object-cover ${person.position} transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]`} />
-                    <span className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 shadow-sm backdrop-blur-md">
-                      <person.RoleIcon className="h-[18px] w-[18px]" style={{ color: person.tone }} strokeWidth={2.4} aria-hidden="true" />
-                    </span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
-                    <p className="mb-3 inline-flex w-fit items-center rounded-full px-3 py-1 text-[11.5px] font-bold uppercase tracking-wider" style={{ color: person.tone, background: `${person.tone}14` }}>
-                      {person.role}
-                    </p>
-                    <h3 className="text-[21px] font-bold leading-tight text-slate-900">{person.name}</h3>
-                    <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-slate-600">{person.text}</p>
-
-                    <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white" style={{ background: person.tone, boxShadow: `0 8px 18px ${person.tone}4D` }}>
-                        <person.FactIcon className="h-[18px] w-[18px]" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-[13.5px] font-semibold text-slate-900">{person.fact}</p>
-                        <p className="text-[12px] text-slate-500">{person.sub}</p>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </motion.li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <TeamStage />
     </div>
   );
 }

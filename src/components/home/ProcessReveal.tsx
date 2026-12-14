@@ -90,7 +90,7 @@ function Card({ index, shown, wet }: { index: number; shown: boolean; wet: boole
             </p>
             <div className="flex min-h-0 w-full flex-1 items-center justify-center">
                 <div className="relative aspect-[2/3] h-full max-h-[640px] max-w-full">
-                    <img src={step.grey} alt="" className="absolute inset-0 h-full w-full object-contain" />
+                    <img src={step.grey} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
                     <motion.img src={step.color} alt={`${step.title}: ${step.desc}`} style={{ clipPath }} className="absolute inset-0 h-full w-full object-contain" />
 
                     <svg aria-hidden="true" viewBox="0 0 100 150" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none">

@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useNavVisible } from './navPin';
 import { Menu, X, Home, User, LayoutGrid, Bot, ShieldCheck, ChevronDown, Mail, Building, MessageSquare, Send, CheckCircle2, Sparkles, Phone, Briefcase, Calendar } from 'lucide-react';
 import logo from '../assets/site-logo.png';
 
@@ -29,9 +30,7 @@ const navLinks = [
 export default function LondonNavbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
-    const [, setScrolled] = useState(false);
-    const [isVisible, setIsVisible] = useState(true);
-    const [lastScrollY, setLastScrollY] = useState(0);
+    const visible = useNavVisible();
 
     const [isContactModalOpen, setIsContactModalOpen] = useState(false);
     const [formSubmitted, setFormSubmitted] = useState(false);
@@ -91,29 +90,13 @@ export default function LondonNavbar() {
         }
     };
 
-    useEffect(() => {
-        const onScroll = () => {
-            const currentScrollY = window.scrollY;
-
-            setScrolled(currentScrollY > 10);
-
-            if (currentScrollY > lastScrollY && currentScrollY > 100) {
-                setIsVisible(false); // Scrolling down -> hide
-            } else if (currentScrollY < lastScrollY) {
-                setIsVisible(true);  // Scrolling up -> show
-            }
-
-            setLastScrollY(currentScrollY);
-        };
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, [lastScrollY]);
+    // an open menu would otherwise stay on screen after the bar slides away
+    if (!visible && hoveredMenu) setHoveredMenu(null);
 
     return (
         <>
-            <nav className="fixed z-50 top-0 left-0 right-0 w-full" style={{
-                transform: `translateY(${isVisible ? '0' : '-100%'})`,
+            <nav className="fixed z-50 top-0 left-0 right-0 w-full has-[:focus-visible]:[transform:none]!" style={{
+                transform: `translateY(${visible ? '0' : '-100%'})`,
                 transition: 'all 0.4s cubic-bezier(0.23,1,0.32,1)',
             }}>
                 <div className="flex items-center justify-between px-6 md:px-12 py-3 bg-black/40 backdrop-blur-xl border-b border-white/10 shadow-sm transition-all duration-500">
