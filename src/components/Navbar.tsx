@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useNavVisible } from './navPin';
 import { Menu, X, ArrowRight, Home, User, LayoutGrid, Bot, ShieldCheck, ChevronDown, Package } from 'lucide-react';
 import logo from '../assets/navbar-logo.png';
 import ProductsMegaMenu from './ProductsMegaMenu';
@@ -46,32 +47,10 @@ const navLinks = [
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
-    const [, setScrolled] = useState(false);
-    const [isVisible, setIsVisible] = useState(true);
-    const [lastScrollY, setLastScrollY] = useState(0);
-    // on this page the bar stays put, and the page slides out from under it
-    const stayVisible = useLocation().pathname === '/products/demand-ai';
+    const visible = useNavVisible();
 
-    useEffect(() => {
-        const onScroll = () => {
-            const currentScrollY = window.scrollY;
-
-            setScrolled(currentScrollY > 10);
-            if (stayVisible) { setLastScrollY(currentScrollY); return; }
-
-            if (currentScrollY > lastScrollY && currentScrollY > 100) {
-                setIsVisible(false); // Scrolling down -> hide
-                setHoveredMenu(null); // an open menu would otherwise stay on screen
-            } else if (currentScrollY < lastScrollY) {
-                setIsVisible(true);  // Scrolling up -> show
-            }
-
-            setLastScrollY(currentScrollY);
-        };
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, [lastScrollY, stayVisible]);
+    // an open menu would otherwise stay on screen after the bar slides away
+    if (!visible && hoveredMenu) setHoveredMenu(null);
 
     // The products menu also closes on Escape and on a click or tap outside the navbar.
     useEffect(() => {
@@ -97,12 +76,12 @@ export default function Navbar() {
 
     return (
         <>
-            <nav className="fixed z-50 top-0 left-0 right-0 w-full" onMouseLeave={() => setHoveredMenu(null)} onBlur={(e) => {
+            <nav className="fixed z-50 top-0 left-0 right-0 w-full has-[:focus-visible]:[transform:none]!" onMouseLeave={() => setHoveredMenu(null)} onBlur={(e) => {
                 // Tabbing out of the navbar closes the menu so it cannot cover the focused element.
                 if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setHoveredMenu(null);
             }} style={{
-                transform: `translateY(${isVisible || stayVisible ? '0' : '-100%'})`,
-                transition: 'all 0.4s cubic-bezier(0.23,1,0.32,1)',
+                transform: `translateY(${visible ? '0' : '-100%'})`,
+                transition: 'transform 0.4s cubic-bezier(0.23,1,0.32,1)',
             }}>
                 <div className="relative flex items-center justify-between px-6 md:px-12 py-3 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-500">
 

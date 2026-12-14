@@ -72,6 +72,7 @@ export default function LondonFooter() {
             <div className="flex items-center mb-6 md:mb-8">
               <img
                 src={footerLogo}
+                loading="lazy" decoding="async"
                 alt="Zappcode AI"
                 className="h-10 md:h-12 w-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]"
               />

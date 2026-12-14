@@ -47,8 +47,22 @@ export default function ProductStack() {
     const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const [holding, setHolding] = useState(false);
     const stage = useRef<HTMLDivElement>(null);
-    const inView = useInView(stage, { amount: 0.3 });
-    const moving = inView && !paused;
+    // The tour runs only while the section holds the middle of the screen.
+    const arrived = useInView(stage, { margin: '-45% 0px -45% 0px' });
+    const onScreen = useInView(stage);
+    const moving = arrived && !paused;
+
+    // Once it has scrolled right out of sight, go back to the first product for the next visit.
+    const [visit, setVisit] = useState(0);
+    const [wasOnScreen, setWasOnScreen] = useState(onScreen);
+    if (onScreen !== wasOnScreen) {
+        setWasOnScreen(onScreen);
+        if (!onScreen) {
+            setVisit(visit + 1);
+            setShown({ active: 0, previous: 0 });
+            setBeats(productList.map(() => 0));
+        }
+    }
 
     useEffect(() => {
         if (!moving) return;
@@ -83,7 +97,7 @@ export default function ProductStack() {
                     {/* Time left on this product; reaching the end moves to the next. */}
                     <span aria-hidden="true" className="absolute inset-x-0 top-0 z-30 block h-1 bg-black/15">
                         <span
-                            key={active}
+                            key={`${visit}-${active}`}
                             className="ai-grow block h-full bg-current"
                             style={{
                                 animationDuration: `${SECONDS}s`,
