@@ -12,6 +12,7 @@ import WhyZappcode from '../components/WhyZappcode';
 import FinalCTA from '../components/FinalCTA';
 import Footer from '../components/Footer';
 import Buddy from '../components/home/Buddy';
+import OpeningCurtain from '../components/home/OpeningCurtain';
 
 // A section with the little robot at its side. Clipping keeps a peeking robot from widening the page.
 function Perch({ children }: { children: ReactNode }) {
@@ -21,6 +22,7 @@ function Perch({ children }: { children: ReactNode }) {
 export default function HomePage() {
     return (
         <main>
+            <OpeningCurtain />
             {/* The banner renders the Navbar itself */}
             <HeroCore />
             <DemoShowcase src={agentVideo} label="the nine AI agents video" />
