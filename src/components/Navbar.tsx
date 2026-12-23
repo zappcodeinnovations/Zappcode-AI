@@ -194,7 +194,7 @@ export default function Navbar() {
                             to="/contact"
                             className="hidden sm:flex items-center gap-2 bg-gradient-brand text-white px-6 py-2.5 rounded-full font-bold text-[14.5px] hover:shadow-[0_4px_15px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all"
                         >
-                            Get Started <ArrowRight size={16} />
+                            Contact Us <ArrowRight size={16} />
                         </Link>
 
                         {/* Mobile Menu Toggle */}
@@ -301,7 +301,7 @@ export default function Navbar() {
                                     onClick={() => setMobileOpen(false)}
                                     className="flex items-center justify-center gap-2 w-full bg-gradient-brand text-white px-6 py-4 rounded-xl font-bold text-[15px] shadow-[0_8px_20px_rgba(37,99,235,0.25)] hover:-translate-y-0.5 transition-all"
                                 >
-                                    Get Started <ArrowRight size={20} />
+                                    Contact Us <ArrowRight size={20} />
                                 </Link>
                             </motion.div>
                         </motion.div>

@@ -49,7 +49,8 @@ export default function LeadCaptureModal() {
 
   useEffect(() => {
     const hasBeenShown = sessionStorage.getItem('zappcode_modal_shown');
-    if (!hasBeenShown) {
+    // the contact page already is the form, so no popup over it
+    if (!hasBeenShown && window.location.pathname !== '/contact') {
       const timer = setTimeout(() => setIsOpen(true), 7000);
       return () => clearTimeout(timer);
     }
