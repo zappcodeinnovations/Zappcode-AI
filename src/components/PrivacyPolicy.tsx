@@ -328,11 +328,11 @@ export default function PrivacyPolicy() {
                   If you have any questions or concerns about our Privacy Policy or how we handle your data, please contact us. We will endeavor to address your inquiries promptly and ensure that your privacy preferences are respected.
                 </p>
                 <a
-                  href="mailto:rashmi@zappkode.com"
+                  href="mailto:rachel@zappcode.ai"
                   className="inline-flex items-center gap-3 bg-white text-blue-600 px-6 py-3.5 rounded-full font-bold text-[15px] shadow-sm hover:shadow-md border border-blue-100 transition-all hover:-translate-y-[2px]"
                 >
                   <Mail className="w-5 h-5" />
-                  rashmi@zappkode.com
+                  rachel@zappcode.ai
                 </a>
               </div>
             </motion.section>
