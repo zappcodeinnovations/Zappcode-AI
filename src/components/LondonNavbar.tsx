@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useNavVisible } from './navPin';
 import { Menu, X, Home, User, LayoutGrid, Bot, ShieldCheck, ChevronDown, Mail, Building, MessageSquare, Send, CheckCircle2, Sparkles, Phone, Briefcase, Calendar } from 'lucide-react';
 import logo from '../assets/site-logo.png';
+import { CONTACT_EMAIL } from './enquiry';
 
 const navLinks = [
     { label: 'Home', path: '/', isRouter: true, icon: Home },
@@ -56,6 +57,7 @@ export default function LondonNavbar() {
             template_id: 'template_25gmazl',
             user_id: 'XngtQj2zxYRWGVbqS',
             template_params: {
+                to_email: CONTACT_EMAIL,
                 full_name: formData.fullName,
                 work_email: formData.workEmail,
                 contact_no: formData.contactNo,

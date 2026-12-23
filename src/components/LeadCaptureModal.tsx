@@ -5,6 +5,7 @@ import logo from '../assets/navbar-logo.png';
 import RobotMascot from './RobotMascot';
 import ShyRobot from './ShyRobot';
 import LeadBrief from './LeadBrief';
+import { SEND_FAILED, sendEnquiry } from './enquiry';
 import type { Lead } from './LeadBrief';
 import type { ShyPose } from './ShyRobot';
 
@@ -42,6 +43,8 @@ export default function LeadCaptureModal() {
   const [formData, setFormData] = useState<Lead>({ name: '', email: '', company: '', industry: '', otherIndustry: '', size: '', challenge: '' });
   const [shyPose, setShyPose] = useState<ShyPose | null>(null); // held while a choice is hovered
   const [errors, setErrors] = useState<Partial<Record<Required, string>>>({});
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -109,12 +112,22 @@ export default function LeadCaptureModal() {
     return !first;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateForm()) {
-      // Simulate API call
-      setViewState('success');
-    }
+    if (sending || !validateForm()) return;
+    setSending(true);
+    setFailed(false);
+    const industry = formData.industry === 'Other' ? formData.otherIndustry || 'Other' : formData.industry;
+    const sent = await sendEnquiry({
+      source: 'Consultation popup',
+      name: formData.name,
+      email: formData.email,
+      company: formData.company,
+      message: [formData.challenge, industry && `Industry: ${industry}`, formData.size && `Company size: ${formData.size}`].filter(Boolean).join(' | '),
+    });
+    setSending(false);
+    if (sent) setViewState('success');
+    else setFailed(true);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -321,8 +334,9 @@ export default function LeadCaptureModal() {
 
                         <div className="lead-in mt-4" style={arrive(7)}>
                           <button type="submit" className={`group ${gradientButton} transition-transform duration-150 active:scale-[0.98]`}>
-                            Get My Free Consultation <ArrowRight className="h-5 w-5 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1" aria-hidden="true" />
+                            {sending ? 'Sending…' : 'Get My Free Consultation'} <ArrowRight className="h-5 w-5 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1" aria-hidden="true" />
                           </button>
+                          {failed && <p role="alert" className="mt-3 text-center text-[13px] font-medium text-red-600">{SEND_FAILED}</p>}
                           <p className="mt-3 text-center text-[12px] text-slate-500">No spam. We respect your privacy.</p>
                         </div>
                       </form>

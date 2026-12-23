@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowRight, Mail, MapPin, Clock, CheckCircle } from 'lucide-react';
+import { CONTACT_EMAIL, SEND_FAILED, sendEnquiry } from './enquiry';
 
 const ease: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
@@ -8,8 +9,8 @@ const CONTACT_DETAILS = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'hello@aigentg9.com',
-    href: 'mailto:hello@aigentg9.com',
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   {
     icon: MapPin,
@@ -80,9 +81,17 @@ export default function ContactPage() {
   const set = (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm(prev => ({ ...prev, [field]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setFailed(false);
+    const sent = await sendEnquiry({ source: 'Contact page', ...form });
+    setSending(false);
+    if (sent) setSubmitted(true);
+    else setFailed(true);
   };
 
   return (
@@ -339,11 +348,13 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
+                  disabled={sending}
                   className="btn-primary"
                   style={{ width: '100%', justifyContent: 'center', borderRadius: '12px' }}
                 >
-                  Send message <ArrowRight size={16} />
+                  {sending ? 'Sending…' : 'Send message'} <ArrowRight size={16} />
                 </button>
+                {failed && <p role="alert" style={{ color: '#FCA5A5', fontSize: '13px', textAlign: 'center', marginTop: '12px' }}>{SEND_FAILED}</p>}
 
                 <p style={{
                   fontFamily: "'JetBrains Mono', monospace",

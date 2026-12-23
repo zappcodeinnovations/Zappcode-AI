@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ChevronDown, Plus, Minus, Send } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { SEND_FAILED, sendEnquiry } from '../components/enquiry';
 
 // Icons for steps
 function StepIcon({ number, color }: { number: string, color: string }) {
@@ -43,26 +44,37 @@ export default function BookDemoPage() {
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [openFaq, setOpenFaq] = useState<number | null>(null);
+    const [sending, setSending] = useState(false);
+    const [failed, setFailed] = useState(false);
 
     const validate = () => {
         const newErrors: Record<string, string> = {};
         if (!formData.name.trim()) newErrors.name = 'Name is required';
         if (!formData.email.trim()) newErrors.email = 'Email is required';
-        else if (!/^\\S+@\\S+\\.\\S+$/.test(formData.email)) newErrors.email = 'Please enter a valid email address';
+        else if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = 'Please enter a valid email address';
         if (!formData.company.trim()) newErrors.company = 'Company is required';
         
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (validate()) {
-            // Simulate API call
-            setTimeout(() => {
-                setIsSubmitted(true);
-            }, 500);
-        }
+        if (!validate()) return;
+        setSending(true);
+        setFailed(false);
+        const sent = await sendEnquiry({
+            source: 'Book a demo',
+            name: formData.name,
+            email: formData.email,
+            company: formData.company,
+            phone: formData.phone,
+            role: formData.jobTitle,
+            message: [formData.challenge, formData.industry && `Industry: ${formData.industry}`, formData.companySize && `Company size: ${formData.companySize}`].filter(Boolean).join(' | '),
+        });
+        setSending(false);
+        if (sent) setIsSubmitted(true);
+        else setFailed(true);
     };
 
     return (
@@ -336,10 +348,12 @@ export default function BookDemoPage() {
                                         {/* Submit Button */}
                                         <button 
                                             type="submit"
+                                            disabled={sending}
                                             className="w-full bg-gradient-brand text-white font-bold text-[15px] py-4 rounded-xl mt-2 flex items-center justify-center gap-2 hover:opacity-95 hover:-translate-y-[1px] transition-all shadow-[0_4px_15px_rgba(37,99,235,0.3)]"
                                         >
                                             Book My Demo <Send size={16} />
                                         </button>
+                                        {failed && <p role="alert" className="text-center text-sm font-medium text-red-600">{SEND_FAILED}</p>}
                                         
                                         <p className="text-center text-[11px] text-slate-400 font-medium">
                                             By submitting, you agree to be contacted by our team. We respect your privacy — no spam, ever.

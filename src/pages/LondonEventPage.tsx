@@ -33,6 +33,7 @@ import meetBg from '../assets/meet.png';
 import section3Bg from '../assets/section3.png';
 import LondonNavbar from '../components/LondonNavbar';
 import LondonFooter from '../components/LondonFooter';
+import { CONTACT_EMAIL } from '../components/enquiry';
 
 const services = [
   {
@@ -218,6 +219,7 @@ export default function LondonEventPage() {
       template_id: 'template_25gmazl',
       user_id: 'XngtQj2zxYRWGVbqS',
       template_params: {
+        to_email: CONTACT_EMAIL,
         full_name: formData.fullName,
         work_email: formData.workEmail,
         contact_no: formData.contactNo,
