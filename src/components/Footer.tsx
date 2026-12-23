@@ -38,7 +38,7 @@ const navColumns = [
     links: [
       { label: 'About Us', path: '/about', isRouter: true },
       { label: 'ZappKode Solutions', path: '/about-zappkode', isRouter: true },
-      { label: 'Contact', path: '/contact', isRouter: true },
+      { label: 'Contact Us', path: '/contact', isRouter: true },
       { label: 'Blog', path: '#', isRouter: false },
       { label: 'Careers', path: '#', isRouter: false },
       { label: 'Privacy Policy', path: '/privacy-policy', isRouter: true },
