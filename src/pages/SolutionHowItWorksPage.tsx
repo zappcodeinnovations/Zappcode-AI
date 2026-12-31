@@ -5,6 +5,13 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { CTADivider } from '../App';
 import { ChevronRight, Sparkles, Plug, Settings, Sprout } from 'lucide-react';
+import useSeo from '../components/useSeo';
+
+const seo = {
+    title: 'Business Management Software | How It Works – Zappkode',
+    description:
+        'Discover how Zappkode business management software simplifies daily operations, connects workflows and helps businesses manage activities more efficiently.',
+};
 
 const AnimatedCurvedLine = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -94,7 +101,7 @@ const AnimatedCurvedLine = () => {
                             </div>
                             <h3 className="text-2xl font-bold text-slate-900 mb-3">Adopt</h3>
                             <p className="text-slate-600 leading-relaxed relative z-10">
-                                We connect Zappcode's AI agents to your current systems — no need to replace anything you already use.
+                                We integrate Zappcode’s AI agents with your existing systems, so you can streamline operations without replacing the tools you already use.
                             </p>
                         </div>
                     </div>
@@ -117,7 +124,7 @@ const AnimatedCurvedLine = () => {
                             </div>
                             <h3 className="text-2xl font-bold text-slate-900 mb-3">Automate</h3>
                             <p className="text-slate-600 leading-relaxed relative z-10">
-                                The AI agents start handling forecasting, pricing, and planning decisions — working around the clock without needing manual input.
+                                AI agents continuously manage forecasting, pricing, and planning decisions, helping streamline operations 24/7 with minimal manual intervention.
                             </p>
                         </div>
                     </div>
@@ -140,7 +147,7 @@ const AnimatedCurvedLine = () => {
                             </div>
                             <h3 className="text-2xl font-bold text-slate-900 mb-3">Evolve</h3>
                             <p className="text-slate-600 leading-relaxed relative z-10">
-                                The system keeps learning and improving every day, so it gets smarter and more accurate over time.
+                                The system continuously learns from new data, improving its performance and accuracy over time.
                             </p>
                         </div>
                     </div>
@@ -151,6 +158,8 @@ const AnimatedCurvedLine = () => {
 };
 
 export default function SolutionHowItWorksPage() {
+    useSeo(seo.title, seo.description);
+
     return (
         <div className="bg-[#F8FAFC] min-h-screen flex flex-col">
             <Navbar />
@@ -202,7 +211,7 @@ export default function SolutionHowItWorksPage() {
                             transition={{ delay: 0.2 }}
                             className="text-xl text-slate-600 max-w-2xl mx-auto font-medium"
                         >
-                            Three easy steps to turn scattered data into strategic decisions — no complex overhaul, no lengthy IT projects.
+                            Turn scattered business data into smarter decisions in just three simple steps, without complex changes or lengthy IT projects.
                         </motion.p>
                         </div>
                     </div>
@@ -250,7 +259,7 @@ export default function SolutionHowItWorksPage() {
                     <div className="max-w-[1200px] mx-auto px-6 md:px-12 relative z-10">
                         <div className="text-center mb-16 md:mb-20">
                             <h2 className="font-serif text-3xl md:text-4xl text-slate-900 font-bold mb-4">
-                                Deployment Timeline
+                                Implementation Timeline
                             </h2>
                         </div>
                         
@@ -269,7 +278,7 @@ export default function SolutionHowItWorksPage() {
                                 >
                                     <div className="bg-white p-6 rounded-2xl border border-blue-100 shadow-[0_10px_30px_rgba(37,99,235,0.1)]">
                                         <h3 className="font-bold text-blue-600 mb-2 text-lg">Week 1</h3>
-                                        <p className="text-sm text-slate-600">We connect to your existing systems and map your data sources.</p>
+                                        <p className="text-sm text-slate-600">We connect your existing systems and organize your data.</p>
                                     </div>
                                     <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-b border-r border-blue-100 rotate-45"></div>
                                 </motion.div>
@@ -297,7 +306,7 @@ export default function SolutionHowItWorksPage() {
                                     <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t border-l border-orange-100 rotate-45"></div>
                                     <div className="bg-white p-6 rounded-2xl border border-orange-100 shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                                         <h3 className="font-bold text-orange-600 mb-2 text-lg">Week 2-3</h3>
-                                        <p className="text-sm text-slate-600">Agents are configured and trained on your historical data.</p>
+                                        <p className="text-sm text-slate-600">AI agents are trained on your historical business data.</p>
                                     </div>
                                 </motion.div>
                             </div>
@@ -313,7 +322,7 @@ export default function SolutionHowItWorksPage() {
                                 >
                                     <div className="bg-white p-6 rounded-2xl border border-cyan-100 shadow-[0_10px_30px_rgba(14,165,233,0.1)]">
                                         <h3 className="font-bold text-cyan-600 mb-2 text-lg">Week 4+</h3>
-                                        <p className="text-sm text-slate-600">You go live — agents start generating real recommendations.</p>
+                                        <p className="text-sm text-slate-600">Go live and let your agents deliver actionable recommendations.</p>
                                     </div>
                                     <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-b border-r border-cyan-100 rotate-45"></div>
                                 </motion.div>
@@ -342,7 +351,7 @@ export default function SolutionHowItWorksPage() {
                                 </div>
                                 <div className="bg-white p-5 rounded-xl border border-blue-100 shadow-lg w-full">
                                     <h3 className="font-bold text-blue-600 mb-1">Week 1</h3>
-                                    <p className="text-sm text-slate-600">We connect to your existing systems and map your data sources.</p>
+                                    <p className="text-sm text-slate-600">We connect your existing systems and organize your data.</p>
                                 </div>
                             </motion.div>
 
@@ -359,7 +368,7 @@ export default function SolutionHowItWorksPage() {
                                 </div>
                                 <div className="bg-white p-5 rounded-xl border border-orange-100 shadow-lg w-full">
                                     <h3 className="font-bold text-orange-600 mb-1">Week 2-3</h3>
-                                    <p className="text-sm text-slate-600">Agents are configured and trained on your historical data.</p>
+                                    <p className="text-sm text-slate-600">AI agents are trained on your historical business data.</p>
                                 </div>
                             </motion.div>
 
@@ -376,7 +385,7 @@ export default function SolutionHowItWorksPage() {
                                 </div>
                                 <div className="bg-white p-5 rounded-xl border border-cyan-100 shadow-lg w-full">
                                     <h3 className="font-bold text-cyan-600 mb-1">Week 4+</h3>
-                                    <p className="text-sm text-slate-600">You go live — agents start generating real recommendations.</p>
+                                    <p className="text-sm text-slate-600">Go live and let your agents deliver actionable recommendations.</p>
                                 </div>
                             </motion.div>
                         </div>
