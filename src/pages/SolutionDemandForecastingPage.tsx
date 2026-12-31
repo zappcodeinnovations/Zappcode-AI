@@ -6,6 +6,13 @@ import Footer from '../components/Footer';
 import { CTADivider } from '../App';
 import { ChevronRight, Sparkles, Target, RefreshCcw, Zap, Quote, Clock, TrendingUp } from 'lucide-react';
 import forcastingImg from '../assets/forcasting.png';
+import useSeo from '../components/useSeo';
+
+const seo = {
+    title: 'Demand Forecasting Software | AI-Powered Solutions',
+    description:
+        'Optimize business planning with demand forecasting software. Predict customer demand, improve inventory management and make smarter decisions with Zappcode.',
+};
 
 const AnimatedChart = () => {
     return (
@@ -149,6 +156,8 @@ const CircularMetric = ({ endValue }: { endValue: number }) => {
 };
 
 export default function SolutionDemandForecastingPage() {
+    useSeo(seo.title, seo.description);
+
     return (
         <div className="bg-[#0F172A] min-h-screen flex flex-col text-slate-300 font-sans relative overflow-hidden">
             <Navbar />
@@ -196,7 +205,7 @@ export default function SolutionDemandForecastingPage() {
                                 transition={{ delay: 0.1 }}
                                 className="font-serif text-5xl md:text-5xl lg:text-6xl text-white font-bold mb-8 leading-[1.15] tracking-tight drop-shadow-lg"
                             >
-                                Forecasting That Learns From <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Every Signal</span>
+                                Forecasting That Adapts to <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Every Demand Signal</span>
                             </motion.h1>
                             <motion.p
                                 initial={{ opacity: 0, y: 20 }}
@@ -205,7 +214,7 @@ export default function SolutionDemandForecastingPage() {
                                 transition={{ delay: 0.2 }}
                                 className="text-lg md:text-xl text-slate-300 font-medium mb-12 max-w-lg mx-auto md:mx-0 drop-shadow-md"
                             >
-                                Stop guessing what you'll sell. Zappcode's Forecast Agent reads history, seasonality, and real-time market shifts to predict demand — down to the SKU level.
+                                Stop relying on guesswork to plan your sales. Zappcode's Forecast Agent analyzes historical data, seasonal trends, and real-time market changes to deliver accurate, SKU-level demand predictions.
                             </motion.p>
                             
                             <motion.div 
@@ -258,10 +267,10 @@ export default function SolutionDemandForecastingPage() {
                                 className="flex-1 space-y-6"
                             >
                                 <h2 className="font-serif text-4xl text-white font-bold leading-tight">
-                                    From Raw Data to Confident Predictions
+                                    Turn Raw Data into Accurate Demand Forecasts
                                 </h2>
                                 <p className="text-slate-400 text-lg leading-relaxed">
-                                    Our proprietary AI models don't just look at what happened last year. They analyze thousands of variables simultaneously, continuously learning and adjusting to give you the most accurate prediction possible.
+                                    Our advanced AI models go beyond historical data by analyzing thousands of variables in real time. They continuously learn and adapt to deliver accurate demand forecasts and support smarter business decisions.
                                 </p>
                                 <ul className="space-y-5 pt-6">
                                     {['Analyzes historical sales data and trends', 'Factors in external signals like weather and events', 'Continuously self-corrects based on real-time outcomes'].map((item, i) => (
@@ -293,18 +302,18 @@ export default function SolutionDemandForecastingPage() {
                             {[
                                 {
                                     icon: Target,
-                                    title: "SKU-Level Accuracy",
-                                    desc: "Get granular forecasts for every individual product across all your locations, not just high-level category averages."
+                                    title: "Accurate SKU-Level Forecasting",
+                                    desc: "Get detailed demand forecasts for each product across all your locations, rather than relying on broad category-level averages."
                                 },
                                 {
                                     icon: RefreshCcw,
-                                    title: "Self-Correcting Models",
-                                    desc: "As new sales data flows in, the agent instantly evaluates its previous predictions and updates its algorithms."
+                                    title: "Adaptive, Self-Learning Models",
+                                    desc: "As new sales data becomes available, the AI agent evaluates past forecasts and continuously updates its algorithms to improve prediction accuracy."
                                 },
                                 {
                                     icon: Zap,
-                                    title: "Real-Time Adjustments",
-                                    desc: "React to sudden market shifts, viral trends, or supply chain disruptions before they impact your bottom line."
+                                    title: "Adaptive Real-Time Adjustments",
+                                    desc: "Respond quickly to market changes, emerging trends, and supply chain disruptions before they affect your business performance."
                                 }
                             ].map((feature, i) => (
                                 <motion.div
@@ -368,7 +377,7 @@ export default function SolutionDemandForecastingPage() {
                                 </motion.div>
                                 
                                 <p className="text-xl md:text-2xl text-white font-medium leading-relaxed mb-10">
-                                    "Zappcode's Forecast Agent completely changed how we handle inventory. It caught a massive seasonal shift 3 weeks earlier than our old system, saving us hundreds of thousands in potential stockouts."
+                                    “Zappcode’s Forecast Agent transformed our inventory management by identifying a major seasonal demand shift three weeks ahead of our previous system, helping us prevent costly stockouts and make smarter inventory decisions.”
                                 </p>
                                 <div className="flex items-center gap-5">
                                     <div className="w-14 h-14 rounded-full bg-slate-800 border border-slate-700 shadow-inner" />
