@@ -1,0 +1,98 @@
+/* Every section has the same space above and below. Only the banner fills the window. */
+.ld-screen { display: flex; align-items: center; min-height: 100svh; padding: 80px 0 32px; scroll-snap-align: start; }
+
+/* the scroll comes to rest on a section, so the next one stays out of sight */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  html:has(.ld-page) { scroll-snap-type: y mandatory; }
+  .ld-page footer { scroll-snap-align: end; }
+}
+.ld-hero { padding-top: 84px; scroll-snap-align: start; }
+.ld-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .ld-wrap { padding: 0 48px; } } /* same edges as the site footer */
+
+.ld-grid {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.ld-card { border: 1px solid #E2E8F0; border-radius: 20px; background: #fff; }
+
+.ld-btn {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; cursor: pointer;
+  padding: 12px 24px; font-size: 14px; font-weight: 700;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), filter 160ms ease;
+}
+.ld-slot {
+  display: inline-flex; align-items: center; gap: 12px; cursor: pointer; border-radius: 10px; background: #0B1030; color: #fff;
+  padding: 5px 5px 5px 16px; font-size: 13px; font-weight: 700; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ld-slot span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, #F97316, #2563EB); }
+.ld-slot svg { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ld-slot:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .ld-slot:hover svg { transform: translateX(3px); } }
+.ld-hero .ld-btn { padding: 14px 28px; font-size: 15px; }
+.ld-btn:active { transform: scale(0.97); }
+.ld-day { transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ld-day:not(:disabled):active { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .ld-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .ld-day:not(:disabled):hover { transform: scale(1.1); }
+}
+
+.ld-label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: #1E293B; }
+.ld-input {
+  width: 100%; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; color: #0F172A;
+  padding: clamp(6px, 1.1vh, 10px) 12px; font-size: 14px; outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.ld-input::placeholder { color: #94A3B8; }
+.ld-input:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18); }
+.ld-input[aria-invalid='true'] { border-color: #EA580C; }
+
+/* split-flap tiles */
+.ld-flap { display: inline-flex; flex-wrap: nowrap; gap: 3px; perspective: 300px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; }
+.ld-flap > span[data-c] {
+  display: grid; place-items: center; width: 1.15em; height: 1.55em; border-radius: 4px; color: #0B1030; line-height: 1;
+  border: 1px solid #DBE4F5; background: linear-gradient(#fff 49%, #DBE4F5 49% 51%, #F1F5FD 51%);
+}
+.ld-flap > span[data-c=' '] { width: 0.5em; border: 0; background: none; }
+
+.ld-ping { width: 8px; height: 8px; border-radius: 50%; background: #F97316; animation: ld-ping 1.8s ease-out infinite; }
+@keyframes ld-ping { from { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.6); } to { box-shadow: 0 0 0 9px rgba(249, 115, 22, 0); } }
+
+/* chart drawings start when their card has revealed */
+.ld-line { stroke-dasharray: 1; animation: ld-draw 1.6s 0.2s cubic-bezier(0.77, 0, 0.175, 1) both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+@keyframes ld-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ld-dash { animation: ld-march 1s linear infinite; }
+@keyframes ld-march { to { stroke-dashoffset: -24; } }
+.ld-bar { transform-box: fill-box; transform-origin: bottom; animation: ld-grow 0.8s cubic-bezier(0.23, 1, 0.32, 1) both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+@keyframes ld-grow { from { transform: scaleY(0.05); } }
+.ld-blip { animation: ld-blip 1.6s ease-in-out infinite; }
+@keyframes ld-blip { 50% { opacity: 0.3; } }
+
+.ld-stub { border-top: 2px dashed #CBD5E1; }
+@media (min-width: 1024px) { .ld-stub { border-top: 0; border-left: 2px dashed #CBD5E1; } }
+
+/* hero: the forecast console */
+.ld-ask { cursor: pointer; border-color: #E2E8F0; color: #334155; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ld-ask[aria-pressed='true'] { border-color: #2563EB; background: #EFF6FF; color: #1D4ED8; }
+.ld-ask:active { transform: scale(0.97); }
+.ld-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #2563EB; transform-origin: left; animation: ld-timer linear both; }
+@keyframes ld-timer { from { transform: scaleX(0); } }
+.ld-draw { stroke-dasharray: 1; animation: ld-draw 0.7s cubic-bezier(0.77, 0, 0.175, 1) both; }
+.ld-draw-next { animation-delay: 0.65s; }
+.ld-mark { animation: ld-appear 0.25s 1.3s ease-out both; }
+.ld-verdict { animation: ld-appear 0.3s 0.5s ease-out both; }
+@keyframes ld-appear { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-ping, .ld-line, .ld-dash, .ld-bar, .ld-blip, .ld-draw, .ld-mark, .ld-verdict { animation: none; }
+}
+
+/* Helvetica style everywhere on this page. TeX Gyre Heros is a free Helvetica clone (GUST Font License),
+   so it looks the same on computers that do not have Helvetica installed. */
+@font-face { font-family: 'Heros'; src: url('../../assets/fonts/texgyreheros-regular.otf') format('opentype'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'Heros'; src: url('../../assets/fonts/texgyreheros-bold.otf') format('opentype'); font-weight: 600 900; font-display: swap; }
+.ld-page main, .ld-page main * { font-family: 'Heros', Helvetica, Arial, sans-serif; }
+.ld-page main :is(h1, h2, h3, .ld-figure) { font-weight: 700; letter-spacing: -0.025em; }

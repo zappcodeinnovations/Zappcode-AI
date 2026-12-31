@@ -6,7 +6,7 @@ export default function ContactUsPage() {
   return (
     <>
       <Navbar />
-      <div style={{ paddingTop: '80px' }}>
+      <div className="bg-[#F4F7FD] pt-20">
         <ContactPage />
       </div>
       <Footer />

@@ -348,11 +348,11 @@ export default function TermsAndConditions() {
                   If you have any questions or concerns about these Terms, please contact us.
                 </p>
                 <a
-                  href="mailto:rashmi@zappkode.com"
+                  href="mailto:rachel@zappcode.ai"
                   className="inline-flex items-center gap-3 bg-white text-blue-600 px-6 py-3.5 rounded-full font-bold text-[15px] shadow-sm hover:shadow-md border border-blue-100 transition-all hover:-translate-y-[2px]"
                 >
                   <Mail className="w-5 h-5" />
-                  rashmi@zappkode.com
+                  rachel@zappcode.ai
                 </a>
               </div>
             </motion.section>
