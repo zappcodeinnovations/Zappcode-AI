@@ -5,6 +5,13 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { CTADivider } from '../App';
 import { ChevronRight, Sparkles, Database, Server, Building2, Calculator, Code2, Table2, Store, ShieldCheck, Zap, HardDriveDownload, Box } from 'lucide-react';
+import useSeo from '../components/useSeo';
+
+const seo = {
+    title: 'ERP Integration Services | Connect Your Business Systems',
+    description:
+        'Simplify business operations with ERP integration services. Connect your business systems, streamline workflows and improve data management with Zappkode.',
+};
 
 const StatCounter = ({ endValue }: { endValue: number }) => {
     const ref = useRef<HTMLSpanElement>(null);
@@ -167,6 +174,8 @@ const OrbitingDots = () => {
 };
 
 export default function SolutionErpIntegrationPage() {
+    useSeo(seo.title, seo.description);
+
     const systems = [
         { name: "SAP", icon: Database, color: "text-blue-600", bg: "bg-blue-50", hoverColor: "group-hover:text-blue-700", hoverBg: "group-hover:bg-blue-100" },
         { name: "Oracle NetSuite", icon: Server, color: "text-red-600", bg: "bg-red-50", hoverColor: "group-hover:text-red-700", hoverBg: "group-hover:bg-red-100" },
@@ -215,7 +224,7 @@ export default function SolutionErpIntegrationPage() {
                                     transition={{ delay: 0.1 }}
                                     className="font-serif text-5xl md:text-6xl lg:text-7xl text-slate-900 font-bold mb-6 leading-[1.1] tracking-tight max-w-2xl mx-auto lg:mx-0"
                                 >
-                                    Works With the Systems You <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Already Have</span>
+                                    Seamlessly Integrates With Your Existing <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Business Systems</span>
                                 </motion.h1>
                                 <motion.p
                                     initial={{ opacity: 0, y: 20 }}
@@ -223,7 +232,7 @@ export default function SolutionErpIntegrationPage() {
                                     transition={{ delay: 0.2 }}
                                     className="text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 font-medium"
                                 >
-                                    No rip-and-replace. Zappcode connects directly to your ERP, POS, and spreadsheets — so your team keeps working the way they already do.
+                                    Connect your ERP, POS, and spreadsheets seamlessly with Zappcode—without replacing existing systems or disrupting your team's workflow.
                                 </motion.p>
                             </div>
                             
@@ -243,7 +252,7 @@ export default function SolutionErpIntegrationPage() {
                             viewport={{ once: true, amount: 0.2 }}
                             className="font-serif text-4xl md:text-5xl text-slate-900 font-bold mb-8"
                         >
-                            Plug In, Not Overhaul
+                            Integrate, Don't Replace
                         </motion.h2>
                         <motion.p 
                             initial={{ opacity: 0, y: 20 }}
@@ -252,7 +261,7 @@ export default function SolutionErpIntegrationPage() {
                             transition={{ delay: 0.1 }}
                             className="text-slate-600 text-xl md:text-2xl leading-relaxed"
                         >
-                            We know that changing core enterprise software is risky and expensive. That's why our AI agents are designed to sit on top of your existing infrastructure. They read your current data, process it in our secure cloud, and push recommendations back to your dashboard or directly into your ERP.
+                            Replacing core enterprise software can be costly and risky. That’s why our AI agents work with your existing infrastructure, securely processing your data in the cloud and delivering actionable recommendations directly to your dashboard or ERP system.
                         </motion.p>
                     </div>
                 </section>
@@ -298,7 +307,7 @@ export default function SolutionErpIntegrationPage() {
                             >
                                 <OrbitingDots />
                                 <span className="text-xl md:text-2xl font-medium text-slate-600 mt-6 max-w-sm">
-                                    ERP and POS systems supported out of the box
+                                    Seamless Integration with ERP and POS Systems
                                 </span>
                             </motion.div>
                         </div>
@@ -308,19 +317,19 @@ export default function SolutionErpIntegrationPage() {
                                 {
                                     icon: HardDriveDownload,
                                     title: "Zero Data Migration",
-                                    desc: "Keep your data exactly where it is. We read it, analyze it, and leave your source of truth untouched.",
+                                    desc: "Keep your data in its original system. We securely access and analyze it without changing your source data.",
                                     accent: "bg-blue-500"
                                 },
                                 {
                                     icon: Zap,
                                     title: "Fast Setup",
-                                    desc: "Standard integrations take days, not months. Custom API endpoints can be configured in just a few weeks.",
+                                    desc: "Standard integrations can be completed in days, while custom API integrations typically take just a few weeks.",
                                     accent: "bg-orange-500"
                                 },
                                 {
                                     icon: ShieldCheck,
                                     title: "Secure by Design",
-                                    desc: "Enterprise-grade encryption in transit and at rest. We maintain strict compliance with global data standards.",
+                                    desc: "Enterprise-grade encryption protects data in transit and at rest, while strict security practices support compliance with global data protection standards.",
                                     accent: "bg-cyan-500"
                                 }
                             ].map((benefit, i) => (
