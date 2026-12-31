@@ -16,9 +16,11 @@ type Props = {
     stepsTitle: string;
     steps: ProductStep[];
     features: ProductFeature[];
+    /** Optional paragraph under the "What's Inside" heading. Pages that leave it out render exactly as before. */
+    featuresIntro?: string;
 };
 
-export default function ProductPageLayout({ product, headline, intro, stepsTitle, steps, features }: Props) {
+export default function ProductPageLayout({ product, headline, intro, stepsTitle, steps, features, featuresIntro }: Props) {
     return (
         <ProductShell>
             <ProductHero
@@ -31,7 +33,14 @@ export default function ProductPageLayout({ product, headline, intro, stepsTitle
 
             <section className="bg-[#F4F7FF] py-16 md:py-24">
                 <div className={`${container} grid gap-10 lg:grid-cols-[1fr_2fr]`}>
-                    <h2 className={`${heading} text-slate-900`}>What’s Inside</h2>
+                    {featuresIntro ? (
+                        <div>
+                            <h2 className={`${heading} text-slate-900`}>What’s Inside</h2>
+                            <p className="mt-4 text-pretty leading-relaxed text-slate-600">{featuresIntro}</p>
+                        </div>
+                    ) : (
+                        <h2 className={`${heading} text-slate-900`}>What’s Inside</h2>
+                    )}
                     <ul className="grid gap-x-10 sm:grid-cols-2">
                         {features.map((feature) => (
                             <li key={feature.title} className="border-t border-slate-300/70 py-6">
