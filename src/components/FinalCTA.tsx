@@ -97,7 +97,7 @@ export default function FinalCTA() {
                         transition={{ delay: 0.1 }}
                         className="text-[clamp(1.9rem,3.8vw,3.25rem)] font-bold text-[#0B1030] mb-4 leading-[1.1] tracking-tight"
                     >
-                        We've Built AI That's <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Already Live</span><br className="hidden md:block" /> Not Just Promised
+                        AI Solutions Built for the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Real World.</span><br className="hidden md:block" /> Proven Beyond Promises.
                     </motion.h2>
 
                     <motion.p
@@ -154,7 +154,7 @@ export default function FinalCTA() {
                                 </div>
 
                                 <p className="text-slate-600 mb-4 text-[13.5px] leading-relaxed flex-grow">
-                                    A live AI chatbot handling real patient conversations — answering questions, booking appointments, and cutting hospital wait times. No scripts. No delays. Just instant help.
+                                    Transform patient communication with an AI-powered healthcare chatbot. Answer patient queries, simplify appointment bookings and provide round-the-clock assistance while helping your hospital operate more efficiently.
                                 </p>
 
                                 <div className="space-y-2 mb-4 text-[13px] text-slate-700">
@@ -213,7 +213,7 @@ export default function FinalCTA() {
                                 </div>
 
                                 <p className="text-slate-600 mb-4 text-[13.5px] leading-relaxed flex-grow">
-                                    An AI model that reads years of ranking and cutoff data to tell students exactly where they stand — before results even come out.
+                                    An intelligent AI-powered model that analyzes years of ranking and cutoff trends to help students understand their admission chances before the official results are announced.
                                 </p>
 
                                 <div className="space-y-2 mb-4 text-[13px] text-slate-700">
@@ -272,7 +272,7 @@ export default function FinalCTA() {
                                 </div>
 
                                 <p className="text-slate-600 mb-4 text-[13.5px] leading-relaxed flex-grow">
-                                    A prediction engine built to process messy, real-world data and turn it into fast, accurate answers — the same core intelligence now powering Zappcode.
+                                    A powerful AI-driven prediction engine that transforms complex, real-world data into clear, actionable insights—delivering the intelligence behind smarter decisions and powering the Zappcode platform.
                                 </p>
 
                                 <div className="space-y-2 mb-4 text-[13px] text-slate-700">

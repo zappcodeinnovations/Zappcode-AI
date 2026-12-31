@@ -92,7 +92,7 @@ export default function ProblemStatement() {
                                 letterSpacing: '-0.02em'
                             }}
                         >
-                            Most Companies Are<br/>Still Guessing Demand
+                            Turn Demand Uncertainty into Smarter, Data-Driven Decisions.
                         </h2>
 
                         <p
@@ -103,7 +103,7 @@ export default function ProblemStatement() {
                                 maxWidth: '520px'
                             }}
                         >
-                            Many businesses still plan using spreadsheets and old reports. By the time they notice a problem, it's already too late &mdash; leading to lost sales, wasted stock, and missed opportunities.
+                            Still relying on spreadsheets to make critical business decisions? Delayed insights and outdated data can leave your business struggling with unpredictable demand, excess inventory and missed sales opportunities.
                         </p>
 
                         <div className="mt-8 mb-4 max-w-[520px] border-l-2 pl-4 py-1" style={{ borderColor: 'var(--color-cyan)' }}>

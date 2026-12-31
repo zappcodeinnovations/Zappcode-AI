@@ -13,6 +13,7 @@ import FinalCTA from '../components/FinalCTA';
 import Footer from '../components/Footer';
 import Buddy from '../components/home/Buddy';
 import OpeningCurtain from '../components/home/OpeningCurtain';
+import useSeo from '../components/useSeo';
 
 // A section with the little robot at its side. Clipping keeps a peeking robot from widening the page.
 function Perch({ children }: { children: ReactNode }) {
@@ -20,6 +21,11 @@ function Perch({ children }: { children: ReactNode }) {
 }
 
 export default function HomePage() {
+    useSeo(
+        'AI Supply Chain Management Software | Zappcode',
+        'Explore AI Supply Chain Management Software by Zappcode to optimize demand forecasting, inventory planning, pricing and business operations.',
+    );
+
     return (
         <main>
             <OpeningCurtain />
@@ -43,7 +49,10 @@ export default function HomePage() {
                 <FinalCTA />
                 <Buddy pose="peek" from="left" className="-left-[9px] top-16 hidden w-[clamp(84px,7.4vw,142px)] min-[1260px]:block" />
             </Perch>
-            <Footer />
+            <Footer
+                heading={<>AI-Powered Demand Intelligence.<br /><span className="text-blue-600">Smarter Decisions.</span></>}
+                intro="We empower businesses to predict, plan, and perform smarter with our AI-powered Decision Intelligence Platform and nine intelligent AI agents."
+            />
         </main>
     );
 }

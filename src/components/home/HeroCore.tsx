@@ -13,10 +13,10 @@ import { curtainDue } from './curtain';
 
 // each gradient word carries its own stretch of the brand colours, so the two read as one run
 const HEADLINE = [
-    { text: 'AI' }, { text: 'That' },
-    { text: 'Predicts', gradient: 'linear-gradient(90deg, var(--color-orange), var(--color-blue))' },
-    { text: 'Demand,', gradient: 'linear-gradient(90deg, var(--color-blue), var(--color-cyan))' },
-    { text: 'So' }, { text: 'You' }, { text: 'Never' }, { text: 'Have' }, { text: 'to' }, { text: 'Guess' },
+    { text: 'Make' }, { text: 'Smarter' }, { text: 'Business' }, { text: 'Decisions' }, { text: 'with' }, { text: 'AI-Powered' },
+    { text: 'Supply', gradient: 'linear-gradient(90deg, var(--color-orange), var(--color-blue))' },
+    { text: 'Chain', gradient: 'linear-gradient(90deg, var(--color-blue), var(--color-cyan))' },
+    { text: 'Intelligence' },
 ];
 
 // when something should start moving, in milliseconds
@@ -79,7 +79,7 @@ export default function HeroCore() {
                     </p>
                     <Headline start={start} />
                     <p className="hero-up mb-8 max-w-2xl text-pretty text-[clamp(16px,1.3vw,20px)] leading-relaxed text-slate-600" style={at(start + 460)}>
-                        9 smart AI agents work together to watch your supply chain and make decisions in real time &mdash; helping you stay ahead before problems even happen.
+                        Nine intelligent AI agents work together to monitor your supply chain, analyze real-time data and deliver actionable insights&mdash;helping you anticipate disruptions, optimize operations and make smarter business decisions.
                     </p>
                     <div className="hero-up flex flex-wrap justify-center gap-4" style={at(start + 540)}>
                         <Link to="/book-demo" className="bg-gradient-brand flex items-center gap-2 rounded-xl px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-1">

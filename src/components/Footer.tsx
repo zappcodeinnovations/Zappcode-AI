@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LayoutGrid, Building2, BookOpen, ShieldCheck, Lock, Euro } from 'lucide-react';
 import footerLogo from '../assets/footer-logo.png';
@@ -68,7 +69,8 @@ const badges = [
 ];
 
 // Full-width, square-edged footer. Every column starts on the same top line.
-export default function Footer() {
+// A page can give the brand column its own heading and line; every other page keeps the defaults.
+export default function Footer({ heading, intro }: { heading?: ReactNode; intro?: ReactNode }) {
   return (
     <footer className="w-full border-t border-gray-200 bg-white">
       <div className="mx-auto max-w-[1280px] px-6 py-10 md:px-12 md:py-12">
@@ -79,10 +81,10 @@ export default function Footer() {
             {/* The logo file has empty space around it, so negative margins line it up with the text. */}
             <img src={footerLogo} alt="Zappcode AI" loading="lazy" decoding="async" className="-ml-[11px] -mt-[18px] -mb-[20px] w-[140px]" />
             <h3 className="mb-2 text-lg font-bold leading-snug text-slate-900">
-              Demand intelligence,<br />driven by <span className="text-blue-600">AI.</span>
+              {heading ?? <>Demand intelligence,<br />driven by <span className="text-blue-600">AI.</span></>}
             </h3>
             <p className="mb-4 max-w-[380px] text-[14px] leading-[1.65] text-slate-500">
-              We help businesses predict, plan, and perform with our Decision Intelligence Platform powered by 9 AI Agents.
+              {intro ?? 'We help businesses predict, plan, and perform with our Decision Intelligence Platform powered by 9 AI Agents.'}
             </p>
             {/* The tagline and the social links share one line. */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

@@ -15,9 +15,9 @@ const comparison = [
 ];
 
 const points = [
-    { title: 'Takes Action, Not Just Reports', desc: 'From insight to execution — Zappcode acts on your behalf so your team always stays ahead.', icon: Rocket },
-    { title: 'Gets Smarter Over Time', desc: 'Our AI learns your business, adapts to change, and keeps improving with every decision.', icon: BrainCircuit },
-    { title: 'One Team, Nine Experts', desc: 'Nine specialized AI agents work together like a high-performing team dedicated to your success.', icon: Users },
+    { title: 'Turns Insights into Action, Not Just Reports', desc: 'Turn insights into action with Zappcode’s AI automation, helping your team make faster decisions and stay ahead.', icon: Rocket },
+    { title: 'Smarter with Every Insight', desc: 'Our AI adapts to your business, responds to change, and drives smarter decisions.', icon: BrainCircuit },
+    { title: 'One Platform. Nine AI Agents.', desc: 'Nine AI agents working together to optimize supply chains and drive smarter decisions.', icon: Users },
 ];
 
 const rows = comparison.length;
@@ -57,15 +57,15 @@ export default function WhyZappcode() {
                 .why-fill { transform-origin: left; animation: why-fill ${CROSSING}ms cubic-bezier(0.77,0,0.175,1) both; }
             `}</style>
 
-            {/* wider than the table, so the heading and the line under it can each stay on one line */}
+            {/* wider than the table, so the heading and each sentence under it get the room they need */}
             <div className="mx-auto mb-10 max-w-[1600px] px-4 text-center md:mb-12 md:px-6">
                 <h2 className="text-balance font-display text-[clamp(1.9rem,4vw,4.25rem)] leading-[1.1] text-[#0B1030]">
-                    More Than a Dashboard,<br className="lg:hidden" />{' '}
-                    A Team That <span className="text-gradient-brand">Takes Action</span>
+                    Beyond Dashboards:<br className="lg:hidden" />{' '}
+                    AI-Powered Intelligence That <span className="text-gradient-brand">Turns Insights into Action</span>
                 </h2>
                 <p className="mt-5 text-[16px] leading-relaxed text-slate-600 md:text-[18px]">
-                    Most tools just show you numbers.<br className="lg:hidden" />{' '}
-                    Zappcode tells you what to do next &mdash; and does it for you.
+                    Go Beyond Data with AI-Powered Insights That Turn Business Decisions into Action.<br />{' '}
+                    Zappcode Helps You Identify Opportunities, Make Smarter Moves and Automate What Comes Next.
                 </p>
             </div>
 

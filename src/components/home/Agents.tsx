@@ -24,9 +24,9 @@ const agents = [
 ];
 
 const benefits = [
-    ['See problems before they happen', 'Demand risks show up days in advance, giving you time to act instead of react.'],
-    ['Make faster, smarter decisions', 'No more waiting for weekly reports. Get a recommendation the moment your data changes.'],
-    ['Save money by reducing waste', 'Stop overstocking and understocking. Every decision is tuned to protect your margins.'],
+    ['Spot Demand Risks Before They Escalate', 'Identify demand fluctuations early and make proactive decisions to prevent costly disruptions.'],
+    ['Make Smarter, Faster Decisions with AI', 'Make confident, data-driven decisions with AI-powered insights and actionable recommendations as soon as business conditions change.'],
+    ['Reduce Waste. Improve Profitability.', 'Optimize inventory, reduce excess stock and prevent costly shortages to protect profit margins.'],
 ];
 
 const total = agents.length * TICKS_PER_AGENT;
@@ -90,10 +90,10 @@ export default function Agents() {
             {/* Phones and tablets: heading, clock, details. Wide screens: text left, clock right. */}
             <div ref={stage} id="agents" className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:content-center lg:gap-x-14 lg:gap-y-8">
                 <div className="lg:self-end">
-                    <h2 className={h2}>One AI team. Nine specialists.</h2>
+                    <h2 className={h2}>One Intelligent AI Team. Nine Specialized Agents.</h2>
                     <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-slate-600">
-                        Instead of one tool trying to do everything, each agent handles one part of your supply chain. Together
-                        they turn thousands of daily signals into one clear decision.
+                        Nine specialized AI agents work together to analyze supply chain data, deliver actionable insights and
+                        help your business make faster, smarter decisions.
                     </p>
                 </div>
 

@@ -79,7 +79,7 @@ export default function ProductStack() {
     return (
         <Section tone="paper" id="products" className="pt-16 md:pt-20">
             <h2 className={`${headline} mb-8 text-[clamp(1.9rem,3.8vw,3.25rem)] leading-[1.1]`}>
-                Four products, built to run your business
+                Four Products. One Smarter Business.
             </h2>
 
             {/* On wide screens --stage is the height both halves share, so the section fits the window. */}

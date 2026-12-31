@@ -205,8 +205,8 @@ const metrics = [
         num: 40,
         suffix: '%',
         decimals: 0,
-        heading: 'Lower inventory costs',
-        desc: 'Optimized stock levels free up working capital that was sitting idle in warehouses — capital you can redeploy to growth.',
+        heading: 'Optimize Inventory Costs',
+        desc: 'Optimized inventory reduces excess stock, frees up working capital and fuels business growth.',
         icon: Package,
         glow: '#3B82F6',
         numGradient: 'linear-gradient(90deg, #2563EB 0%, #7C3AED 100%)',
@@ -216,8 +216,8 @@ const metrics = [
         num: 3.2,
         suffix: '×',
         decimals: 1,
-        heading: 'Return on investment in year one',
-        desc: 'Enterprises recover their full investment and see 3x returns within the first 12 months of going live.',
+        heading: 'Achieve Measurable ROI in Your First Year',
+        desc: 'Achieve Up to 3x ROI Within the First 12 Months of Implementation.',
         icon: TrendingUp,
         glow: '#F97316',
         numGradient: 'linear-gradient(90deg, #6366F1 0%, #A855F7 50%, #EA580C 100%)',
@@ -227,8 +227,8 @@ const metrics = [
         num: 35,
         suffix: '%',
         decimals: 0,
-        heading: 'More accurate forecasts',
-        desc: 'Fewer emergency reorders, fewer markdowns, and far more confident production planning across every SKU.',
+        heading: 'Smarter, More Accurate Demand Forecasts',
+        desc: 'Make smarter production decisions, reduce excess inventory, prevent stock shortages, and optimize planning across every SKU with greater confidence.',
         icon: Target,
         glow: '#3B82F6',
         numGradient: 'linear-gradient(90deg, #2563EB 0%, #0EA5E9 55%, #EA580C 100%)',
@@ -238,8 +238,8 @@ const metrics = [
         num: 65,
         suffix: '%',
         decimals: 0,
-        heading: 'Fewer stockouts',
-        desc: "Customers find what they're looking for — protecting revenue and strengthening brand trust at every touchpoint.",
+        heading: 'Smarter Forecasting, Fewer Stockouts',
+        desc: 'Customers find the right products when they need them, helping businesses capture more sales, reduce missed opportunities and build lasting customer trust.',
         icon: ShieldCheck,
         glow: '#F97316',
         numGradient: 'linear-gradient(90deg, #2563EB 0%, #EA580C 75%, #F97316 100%)',
@@ -441,12 +441,12 @@ export default function BusinessImpact() {
                         className="text-[clamp(1.9rem,3.8vw,3.25rem)] font-bold text-[#0B1030] mb-5 tracking-tight leading-[1.1] text-balance"
                         style={{ fontFamily: "'DM Serif Display', serif" }}
                     >
-                        Real Results Businesses Are{' '}
+                        Measurable Business Impact from{' '}
                         <span
                             className="text-transparent bg-clip-text"
                             style={{ backgroundImage: 'linear-gradient(90deg, #F97316, #EA580C)' }}
                         >
-                            Already Seeing
+                            AI-Powered Decisions
                         </span>
                     </motion.h2>
 
@@ -456,7 +456,7 @@ export default function BusinessImpact() {
                         transition={{ duration: 0.6, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
                         className="text-[16px] sm:text-[18px] md:text-[20px] text-slate-500 max-w-[720px] text-balance"
                     >
-                        These numbers come from real companies already using Zappcode.
+                        Real Results. Real Businesses. Powered by Zappcode.
                     </motion.p>
                 </div>
 
@@ -481,7 +481,7 @@ export default function BusinessImpact() {
                 >
                     <div className="w-full max-w-md mx-auto h-px bg-gradient-to-r from-transparent via-[#0B1030]/15 to-transparent mb-6" />
                     <p className="mx-auto max-w-[860px] text-[14px] sm:text-[15px] md:text-[16px] italic leading-relaxed text-slate-500 text-balance">
-                        These aren't projections — they're outcomes measured across live enterprise deployments in FMCG, Retail, Pharma, and Manufacturing.
+                        Real-world results from enterprise deployments across FMCG, retail, pharma and manufacturing.
                     </p>
                 </motion.div>
             </div>

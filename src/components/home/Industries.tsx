@@ -56,7 +56,7 @@ export default function Industries() {
         <Section tone="paper" id="use-cases" className="pt-16 md:pt-20">
             <div className="mb-8 flex items-center justify-between gap-4">
                 <h2 className={`${headline} text-[clamp(1.9rem,3.8vw,3.25rem)] leading-[1.1]`}>
-                    Built for the industries that can’t afford mistakes
+                    AI Solutions for Smarter Industry Decisions
                 </h2>
                 <button
                     type="button"
