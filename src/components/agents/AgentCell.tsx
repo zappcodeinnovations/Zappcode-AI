@@ -102,10 +102,10 @@ export default function AgentCell() {
                 <div className="relative mx-auto grid min-h-[calc(100svh-144px)] max-w-[1360px] items-center gap-8 lg:grid-cols-[0.78fr_1.22fr]">
                     <div>
                         <h1 className={`${display} text-balance text-[clamp(2.4rem,4.4vw,4.25rem)] leading-[1.04]`}>
-                            Nine AI agents that run <span className="text-gradient-brand">your demand planning.</span>
+                            Nine AI Agents to Power <span className="text-gradient-brand">Smarter Demand Planning.</span>
                         </h1>
                         <p className="mt-5 max-w-md text-pretty text-[17px] leading-relaxed text-slate-600">
-                            Each agent does one job and hands its work to the next, from the first market signal to the order in your ERP. Drag the robot&rsquo;s hand to move it yourself.
+                            Each AI agent handles a specific task and seamlessly passes its results to the next, connecting everything from initial market signals to ERP order processing. Drag the robot&rsquo;s hand to explore the workflow.
                         </p>
 
                         <dl aria-live={running ? 'off' : 'polite'} className="mt-8 max-w-md border-l-2 border-blue-600 pl-5">

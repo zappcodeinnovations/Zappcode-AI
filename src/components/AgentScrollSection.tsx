@@ -21,10 +21,10 @@ export const agents = [
     tag: 'Risk',
 
     bullets: [
-      'Detects anomalous demand spikes and drops within minutes',
-      'Scores severity across 5 tiers — from noise to critical alert',
-      'Root-cause attribution links anomalies to causal events',
-      'Suppresses false positives using contextual override rules',
+      'Identifies unusual demand spikes and drops within minutes.',
+      'Classifies anomaly severity across five levels, from minor fluctuations to critical alerts.',
+      'Connects demand anomalies to potential root causes and contributing events.',
+      'Reduces false alerts through context-aware override rules.',
     ],
     metrics: ['<3 min Detection', '5-tier Severity', '0.2% False-positive Rate'],
   },
