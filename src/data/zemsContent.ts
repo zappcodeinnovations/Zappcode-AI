@@ -6,14 +6,16 @@ import {
 // All text for the ZEMS product page.
 
 export const seo = {
-    title: 'ZEMS – Employee Management System for Attendance, Leave, Payroll & Daily Work Tracking',
+    title: 'HRMS Software for Smarter Employee Management | ZEMS',
     description:
-        'ZEMS brings attendance with geofenced selfie punch-in, leave, payroll, expenses, daily task sheets and a client support desk into one web and mobile platform. Built by Zappkode Solutions.',
+        'Simplify HR operations with ZEMS HRMS Software. Manage employee records, attendance, leave requests and expenses in one convenient platform.',
 };
 
 export const hero = {
-    headline: 'Run your whole team from one place.',
-    intro: 'ZEMS is the employee management system from Zappkode Solutions. Attendance, leave, payroll, expenses, daily work reports and client support all work together, on the web and on your team’s phones.',
+    headline: 'Manage Your Entire Team from One Centralised Platform.',
+    // the closing words of the headline, shown in the brand gradient
+    accent: 'One Centralised Platform.',
+    intro: 'ZEMS is an employee management system by Zappkode Solutions that brings attendance, leave management, payroll information, expense tracking, daily work reports, and client support together in one platform, accessible through the web and mobile devices.',
     highlights: [
         { icon: MapPin, text: 'Geofenced selfie attendance' },
         { icon: ClipboardList, text: 'Daily task sheets linked to attendance' },
@@ -23,10 +25,10 @@ export const hero = {
 };
 
 export const about = {
-    title: 'One Connected System',
+    title: 'One Unified, Connected System',
     text: [
-        'ZEMS (Zappkode Employee Management System) was built to replace scattered spreadsheets, WhatsApp approvals and paper registers.',
-        'An employee punches in from the mobile app, writes the day’s plan, takes breaks, applies for leave or claims expenses. Managers approve from the same place, and HR and admins get the reports. Every step is tied to the same employee record, so nothing has to be entered twice.',
+        'ZEMS (Zappkode Employee Management System) is designed to replace scattered spreadsheets, WhatsApp-based approvals, and paper registers with a more organized employee management system.',
+        'Employees can use the mobile app to mark attendance, record their daily work plans, manage breaks, apply for leave and submit expense claims. Managers can review and approve requests, while HR teams and administrators can access relevant reports. All activities are linked to a single employee record, helping reduce duplicate data entry and keep information organised.',
     ],
 };
 
@@ -123,8 +125,8 @@ export const roles = [
 ];
 
 export const platforms = {
-    title: 'Works Where Your Team Works',
-    text: 'The ZEMS web app gives admins, HR and managers full control from the desk. The ZEMS mobile app (Flutter, Android and iOS) puts attendance, breaks, leave, expenses, notifications and support tickets in every employee’s pocket.',
+    title: 'Works Seamlessly Wherever Your Team Works',
+    text: 'The ZEMS web app enables administrators, HR teams and managers to manage HR activities from a central dashboard. The ZEMS mobile app, built with Flutter for Android and iOS, allows employees to access attendance, break tracking, leave requests, expense management, notifications and support tickets on the go.',
 };
 
 export const benefits = [
@@ -151,7 +153,7 @@ export const faqs = [
 ];
 
 export const closing = {
-    title: 'Ready to Manage Your Team the Smarter Way?',
-    text: 'See ZEMS in action with a free walkthrough from the Zappkode team.',
+    title: 'Ready to Manage Your Team Smarter with ZEMS?',
+    text: 'Explore ZEMS with a free demo from our Zappkode team.',
     button: 'Book a Free Demo',
 };

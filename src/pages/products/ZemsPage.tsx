@@ -20,7 +20,7 @@ const title = 'text-balance font-display text-[clamp(2rem,4vw,3.25rem)] leading-
 const tones = ['#2563EB'];
 const tone = (i: number) => tones[i % tones.length];
 const roleIcons = [ShieldCheck, Users, UserCheck, ClipboardCheck, Bug, User, Handshake];
-// What ZEMS replaces, as named in the "One Connected System" text.
+// What ZEMS replaces, as named in the "One Unified, Connected System" text.
 const replaced = [
     { icon: FileSpreadsheet, text: 'Scattered spreadsheets', turn: '-rotate-3' },
     { icon: MessageCircle, text: 'WhatsApp approvals', turn: 'rotate-2' },
@@ -73,7 +73,7 @@ export default function ZemsPage() {
                             <span aria-current="page" translate="no" className="font-bold text-gradient-brand">ZEMS-HRMS</span>
                         </nav>
                         <h1 className="mb-4 text-balance font-display text-[clamp(2.4rem,min(4.4vw,8svh),4.25rem)] leading-[1.05]">
-                            {hero.headline.replace(' from one place.', '')} <span className="text-gradient-brand">from one place.</span>
+                            {hero.headline.replace(` ${hero.accent}`, '')} <span className="text-gradient-brand">{hero.accent}</span>
                         </h1>
                         <p className="mb-6 max-w-xl text-pretty text-[17px] leading-relaxed text-slate-600">{hero.intro}</p>
                         <div className="mb-6 flex flex-wrap items-center gap-4">
