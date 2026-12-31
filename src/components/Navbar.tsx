@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useNavVisible } from './navPin';
+import { useAtTop, useNavVisible } from './navPin';
 import { Menu, X, ArrowRight, Home, User, LayoutGrid, Bot, ShieldCheck, ChevronDown, Package } from 'lucide-react';
 import logo from '../assets/navbar-logo.png';
 import ProductsMegaMenu from './ProductsMegaMenu';
@@ -44,10 +44,12 @@ const navLinks = [
 ];
 
 
-export default function Navbar() {
+/** `transparent`: no backing at the top of a dark page, with light links. Used by the UK page. */
+export default function Navbar({ transparent = false }: { transparent?: boolean }) {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
     const visible = useNavVisible();
+    const atTop = useAtTop();
 
     // an open menu would otherwise stay on screen after the bar slides away
     if (!visible && hoveredMenu) setHoveredMenu(null);
@@ -83,7 +85,14 @@ export default function Navbar() {
                 transform: `translateY(${visible ? '0' : '-100%'})`,
                 transition: 'transform 0.4s cubic-bezier(0.23,1,0.32,1)',
             }}>
-                <div className="relative flex items-center justify-between px-6 md:px-12 py-3 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-500">
+                <div className={`relative flex items-center justify-between px-6 md:px-12 py-3 border-b transition-all duration-500 ${
+                    !transparent
+                        ? 'bg-white/95 backdrop-blur-md border-gray-100 shadow-sm'
+                        : atTop
+                          ? 'bg-transparent border-transparent'
+                          // a pinned bar over scrolled content needs a backing to stay readable
+                          : 'bg-uk-canvas/85 backdrop-blur-md border-uk-cream/10'
+                }`}>
 
                     {/* Logo */}
                     <Link to="/" className="flex items-center shrink-0 mr-[60px] md:mr-[120px]">
@@ -105,13 +114,13 @@ export default function Navbar() {
                             const isDropdownOpen = hoveredMenu === link.label;
                             const content = (
                                 <>
-                                    <Icon size={16} className="hidden xl:block text-slate-400 group-hover:text-blue-600 transition-colors" />
+                                    <Icon size={16} className={`hidden xl:block transition-colors ${transparent ? 'text-uk-cream/50 group-hover:text-uk-orange' : 'text-slate-400 group-hover:text-blue-600'}`} />
                                     <span className="font-medium text-[14.5px]">{link.label}</span>
-                                    {link.hasDropdown && <ChevronDown size={14} className="text-slate-400 ml-0.5 group-hover:text-blue-600 transition-colors" />}
+                                    {link.hasDropdown && <ChevronDown size={14} className={`ml-0.5 transition-colors ${transparent ? 'text-uk-cream/50 group-hover:text-uk-orange' : 'text-slate-400 group-hover:text-blue-600'}`} />}
                                 </>
                             );
 
-                            const className = "group flex items-center gap-2 px-3 xl:px-4 py-2 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200 cursor-pointer";
+                            const className = `group flex items-center gap-2 px-3 xl:px-4 py-2 rounded-full transition-all duration-200 cursor-pointer ${transparent ? 'text-uk-cream/85 hover:text-uk-cream hover:bg-uk-cream/10' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`;
 
                             if (link.isMega) {
                                 // Not `relative`: the panel is positioned against the full-width bar.
@@ -202,7 +211,7 @@ export default function Navbar() {
                             onClick={() => setMobileOpen(!mobileOpen)}
                             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                             aria-expanded={mobileOpen}
-                            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors"
+                            className={`lg:hidden flex items-center justify-center w-10 h-10 rounded-full transition-colors ${transparent ? 'bg-uk-cream/10 text-uk-cream hover:bg-uk-cream/20' : 'bg-blue-50 text-blue-600 hover:bg-blue-100'}`}
                         >
                             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
                         </button>

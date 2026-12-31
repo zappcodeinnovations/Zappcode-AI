@@ -42,9 +42,8 @@ export function useNavPinned() {
     return saved ? saved === 'on' : pathname === '/products/demand-ai';
 }
 
-/** Whether a navbar should be showing: always when pinned, otherwise only at the very top. */
-export function useNavVisible() {
-    const pinned = useNavPinned();
+/** Whether the page is scrolled to its very top. */
+export function useAtTop() {
     const [atTop, setAtTop] = useState(() => window.scrollY <= 10);
     const { pathname } = useLocation();
 
@@ -58,5 +57,12 @@ export function useNavVisible() {
         };
     }, [pathname]);
 
+    return atTop;
+}
+
+/** Whether a navbar should be showing: always when pinned, otherwise only at the very top. */
+export function useNavVisible() {
+    const pinned = useNavPinned();
+    const atTop = useAtTop();
     return pinned || atTop;
 }

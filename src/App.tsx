@@ -161,6 +161,7 @@ const SolutionDemandForecastingPage = React.lazy(() => import('./pages/SolutionD
 const SolutionErpIntegrationPage = React.lazy(() => import('./pages/SolutionErpIntegrationPage'));
 
 const LondonEventPage = React.lazy(() => import('./pages/LondonEventPage'));
+const UkDigitalMarketingPage = React.lazy(() => import('./pages/UkDigitalMarketingPage'));
 
 const ZemsHrmsPage = React.lazy(() => import('./pages/products/ZemsPage'));
 const DemandAiPage = React.lazy(() => import('./pages/products/DemandAiPage'));
@@ -174,12 +175,15 @@ function ScrollToTop() {
 }
 
 function App() {
+    // landing pages under /uk/ have the shared header and footer but skip the site-wide extras
+    const standalone = useLocation().pathname.startsWith('/uk/');
+
     return (
         <>
-            <ScrollProgress />
+            {!standalone && <ScrollProgress />}
             <ScrollToTop />
-            <LeadCaptureModal />
-            <NavToggle />
+            {!standalone && <LeadCaptureModal />}
+            {!standalone && <NavToggle />}
             <Suspense fallback={<div className="h-[100svh] w-full bg-[#0D1B2A] flex items-center justify-center"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div></div>}>
                 <Routes>
                     <Route path="/"        element={<HomePage />} />
@@ -195,6 +199,8 @@ function App() {
                     <Route path="/solution/demand-forecasting" element={<SolutionDemandForecastingPage />} />
                     <Route path="/solution/erp-integration" element={<SolutionErpIntegrationPage />} />
                     <Route path="/london" element={<LondonEventPage />} />
+                    {/* its own quiet fallback: a blank page in the page's colour, not the site's spinner */}
+                    <Route path="/uk/digital-marketing" element={<Suspense fallback={<div className="min-h-svh bg-uk-canvas" />}><UkDigitalMarketingPage /></Suspense>} />
 
                     <Route path="/products/zems-hrms" element={<ZemsHrmsPage />} />
                     <Route path="/products/demand-ai" element={<DemandAiPage />} />

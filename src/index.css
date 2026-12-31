@@ -24,6 +24,20 @@
   --color-light-bg: #F8FAFC;
   --color-text-dark: #1E293B;
   --color-text-gray: #64748B;
+
+  /* /uk/digital-marketing only. The four accents are sampled from the navbar logo; orange is the one for actions. */
+  --font-uk-display: 'Sora', sans-serif; /* geometric, already loaded for the site */
+  --color-uk-canvas: #100D10;
+  --color-uk-surface: #161216;
+  --color-uk-cream: #FFF6E9;
+  --color-uk-fog: #BBB0AA;
+  --color-uk-muted: #5E555B;
+  --color-uk-orange: #F98610;
+  --color-uk-orange-light: #FFA544;
+  --color-uk-magenta: #F42388;
+  --color-uk-violet: #B40AE3;
+  --color-uk-cyan: #13C8EA;
+  --color-uk-alert: #FF9580;
 }
 
 @layer utilities {
@@ -41,6 +55,9 @@
 /* ===== BASE ===== */
 @layer base {
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html:has([data-uk-page]) { scroll-behavior: auto; }
+  }
   body {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background: #FFFFFF;
