@@ -8,25 +8,25 @@ import {
 // in plain words. No company, person or figure from a real customer appears here.
 
 export const seo = {
-    title: 'ZappcodeAI+ Demand Forecasting for Footwear and Leather Goods | Zappcode',
-    description: 'ZappcodeAI+ turns the sales files of footwear and leather goods brands into demand forecasts, shows which styles will run short or pile up, and tells your team what to reorder, move or hold.',
+    title: 'AI Demand Forecasting Software | Zappcode',
+    description: 'Improve demand planning with AI-powered forecasting, predictive insights, and smarter inventory decisions using Zappcode Demand AI.',
 };
 
 export const hero = {
     name: 'ZappcodeAI+',
-    headline: 'Know what to stock',
-    accent: 'before you run short',
-    intro: 'Made for footwear and leather goods. Drop in your sales files and ZappcodeAI+ forecasts demand week by week, then tells your team what to reorder, move or hold.',
+    headline: 'Predict Demand. Prevent Stockouts.',
+    accent: 'Optimize Inventory.',
+    intro: 'Upload your sales data and let ZappcodeAI+ forecast weekly demand with smart recommendations on what to reorder, transfer or hold.',
 };
 
 /** Set this to the demo video file once it is ready, for example by importing it from src/assets/demand. */
 export const demoVideo: { src: string; poster?: string } | null = null;
 
 export const whatIs = {
-    title: 'What is demand planning?',
+    title: 'Understanding Demand Planning',
     text: [
-        'Demand planning means working out how many pairs of each style you will sell, and when, so you stock the right amount. Too little and you lose sales. Too much and your cash sits on the shelf.',
-        'Most teams do it in spreadsheets and by feel. ZappcodeAI+ does it from your own sales history: you drop in your files, and it forecasts demand, shows where stock will fall short and suggests what to do next.',
+        'Demand planning helps you predict how many units of each product you need and when to stock them. Order too little, and you risk losing sales. Order too much, and valuable cash gets tied up in excess inventory.',
+        'Many businesses still rely on spreadsheets and manual estimates to plan demand. Zappcode AI makes the process smarter by analyzing your sales data, forecasting future demand, identifying potential stock shortages and recommending the next steps to keep inventory aligned with business needs.',
     ],
     without: [
         'Forecasts built by hand in spreadsheets',
@@ -42,17 +42,19 @@ export const whatIs = {
 };
 
 export const how = {
-    title: 'From spreadsheet to decision in three steps',
+    title: 'Turn Spreadsheets into Smarter Decisions in Three Simple Steps',
     intro: 'No months of integration. You start with the files you already export.',
     steps: [
-        { icon: FileSpreadsheet, title: 'Drop in your sales files', text: 'Upload sales orders and your style list as Excel or CSV. The columns are checked and matched for you.' } as { icon: LucideIcon; title: string; text: string },
-        { icon: LineChart, title: 'Get the forecast', text: 'The AI learns your seasons and trends, then forecasts demand with a range, by style, channel and market.' },
-        { icon: ListChecks, title: 'Act on what it suggests', text: 'Reorders, stock moves and watch lists arrive with the risk, the urgency and the impact on sales.' },
+        { icon: FileSpreadsheet, title: 'Upload your sales files', text: 'Upload your sales orders and style list in Excel or CSV format. Our system automatically validates and maps the columns for a seamless setup.' } as { icon: LucideIcon; title: string; text: string },
+        { icon: LineChart, title: 'Get the forecast', text: 'The AI analyzes seasonal patterns and market trends to deliver accurate demand forecasts across products, styles, sales channels and markets.' },
+        { icon: ListChecks, title: 'Act on what it suggests', text: 'Reorders, stock transfers and priority watch lists are delivered with clear insights into risk levels, urgency and potential sales impact.' },
     ],
 };
 
+export const featuresTitle = 'Everything You Need for Smarter Stock Planning';
+
 export const features: { icon: LucideIcon; title: string; text: string }[] = [
-    { icon: Newspaper, title: 'A briefing written for you', text: 'Key highlights and management priorities, drawn from your own sales, stock and returns, ready to export.' },
+    { icon: Newspaper, title: 'Insights Tailored to Your Business', text: 'Get actionable insights and management priorities from your sales, inventory and returns data, all organized and ready to export.' },
     { icon: LineChart, title: 'Forecasts with a range', text: 'See the likely demand and the best and worst case around it, so you plan for uncertainty, not one number.' },
     { icon: Boxes, title: 'Stock and dead stock', text: 'Weeks of cover for every style, and the slow-moving lines that tie up your cash.' },
     { icon: SlidersHorizontal, title: 'Try "what if" first', text: 'Change the price, a promotion or a supplier delay and compare the outcomes before you decide.' },

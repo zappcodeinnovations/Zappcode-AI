@@ -12,7 +12,7 @@ import { DemandDemo } from '../../components/ProductDemos';
 import SetupSteps from '../../components/crm/SetupSteps';
 import { ProductShell, container, primaryButton } from '../../components/ProductSections';
 import useSeo from '../../components/useSeo';
-import { closing, demoVideo, features, hero, how, insights, scenario, seo, whatIs, why } from '../../data/demandContent';
+import { closing, demoVideo, features, featuresTitle, hero, how, insights, scenario, seo, whatIs, why } from '../../data/demandContent';
 
 // ZappcodeAI+ product page. All of its words come from data/demandContent.
 
@@ -148,7 +148,7 @@ export default function DemandAiPage() {
                 {/* What is inside */}
                 <section className="bg-white py-12 md:py-16">
                     <div className={container}>
-                        <Intro heading="Everything you need to plan stock" />
+                        <Intro heading={featuresTitle} />
                         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                             {features.map(({ icon: Icon, title: name, text }, i) => (
                                 <motion.li
