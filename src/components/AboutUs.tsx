@@ -111,7 +111,7 @@ export default function AboutUs() {
   return (
     <div className="w-full overflow-clip font-sans">
       {/* SECTION 1 — HERO INTRO (Light) */}
-      <section ref={s1Ref} className="relative pt-28 pb-12 md:pt-36 md:pb-20 lg:pt-40 lg:pb-24 bg-[#F8FAFC] flex flex-col lg:flex-row items-center max-md:min-h-[max(100svh,1120px)] md:min-h-[100svh] lg:min-h-[50vh] px-6 overflow-hidden">
+      <section ref={s1Ref} className="relative pt-28 pb-12 md:pt-36 md:pb-20 lg:pt-40 lg:pb-24 bg-[#F8FAFC] flex flex-col lg:flex-row items-center max-md:min-h-[max(100svh,1260px)] md:min-h-[100svh] lg:min-h-[50vh] px-6 overflow-hidden">
 
         {/* Desktop: the illustration as a 3D scene. The flat picture it was cut from is kept in assets/about-banner.png. */}
         <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none [container-type:size]">
@@ -144,9 +144,9 @@ export default function AboutUs() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl md:text-[56px] lg:text-[64px] font-bold text-slate-900 leading-tight mb-6"
             >
-              Built for Teams <br className="hidden lg:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500 drop-shadow-sm lg:drop-shadow-none">
-                Flying Blind on Demand
+              Empowering Teams <br className="hidden lg:block" />
+              with{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500 drop-shadow-sm lg:drop-shadow-none">
+                Smarter Demand Intelligence
               </span>
             </motion.h1>
             <motion.p
@@ -155,7 +155,7 @@ export default function AboutUs() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-[15px] md:text-lg text-slate-600 max-w-[600px] leading-relaxed relative z-10"
             >
-              Zappcode was born from a simple frustration: enterprise teams with mountains of data still make demand decisions by gut feel. We built 9 AI agents that turn your existing ERP, POS, and spreadsheet data into real-time intelligence — without months of integration work.
+              Zappcode transforms complex business data into actionable supply chain intelligence. Our nine specialized AI agents turn existing ERP, POS and spreadsheet data into real-time insights, helping enterprises forecast demand, optimize inventory and make smarter decisions without lengthy integration processes.
             </motion.p>
           </div>
 
@@ -198,9 +198,9 @@ export default function AboutUs() {
                   >
                     <Target size={28} />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-white mb-4">Precision Over Speed</h3>
+                  <h3 className="text-xl font-bold text-white mb-4">Smarter Decisions, Powered by Precision</h3>
                   <p style={{ color: '#cbd5e1' }} className="leading-relaxed text-sm md:text-base">
-                    Every recommendation Zappcode makes is traceable back to a real signal in your data — not a heuristic, not a guess. Accurate forecasts built on your actual history beat fast estimates every time.
+                    Every Zappcode recommendation is backed by real business data. Our AI-powered forecasts turn historical insights into reliable predictions. Make smarter decisions with greater confidence and less guesswork.
                   </p>
                 </div>
               </TiltCard>
@@ -216,9 +216,9 @@ export default function AboutUs() {
                   >
                     <Zap size={28} />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-white mb-4">Intelligence Without Friction</h3>
+                  <h3 className="text-xl font-bold text-white mb-4">Smarter Intelligence. Seamless Business Decisions.</h3>
                   <p style={{ color: '#cbd5e1' }} className="leading-relaxed text-sm md:text-base">
-                    Enterprise AI should plug into what you already use — ERP, POS, spreadsheets — not replace it. Live in under 48 hours means we mean it. No six-month implementation projects.
+                    Bring AI-powered intelligence into your existing ERP, POS and spreadsheet workflows without changing the systems your business already uses. Get started in as little as 48 hours with a smooth, hassle-free implementation—no lengthy deployment or costly system replacements.
                   </p>
                 </div>
               </TiltCard>
@@ -234,9 +234,9 @@ export default function AboutUs() {
                   >
                     <ShieldCheck size={28} />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-white mb-4">Audit-First Architecture</h3>
+                  <h3 className="text-xl font-bold text-white mb-4">Audit-Ready Architecture</h3>
                   <p style={{ color: '#cbd5e1' }} className="leading-relaxed text-sm md:text-base">
-                    Every agent decision is logged, explainable, and reviewable by your team. Full visibility isn't an optional add-on — it's the foundation we build everything on.
+                    Every AI agent action is transparently recorded, easy to understand, and available for your team to review. With complete decision traceability and built-in oversight, you stay informed and in control at every step.
                   </p>
                 </div>
               </TiltCard>
@@ -294,7 +294,7 @@ export default function AboutUs() {
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="mb-14 md:mb-16 text-center">
             <div className="text-sm font-bold tracking-widest text-cyan-400 uppercase mb-4">OUR JOURNEY</div>
-            <h2 className="text-3xl md:text-[44px] font-bold text-white leading-tight">From an Idea to an <br className="hidden md:block" /> Enterprise Platform</h2>
+            <h2 className="text-3xl md:text-[44px] font-bold text-white leading-tight">From Vision to <br className="hidden md:block" /> Enterprise-Ready Innovation</h2>
           </div>
 
           <div ref={s4Ref} className="relative min-h-[500px] md:min-h-auto flex flex-col md:flex-row justify-between items-start md:items-start pt-4 md:gap-4 lg:gap-8">
@@ -315,10 +315,10 @@ export default function AboutUs() {
             <div className="md:hidden absolute w-1 top-[10px] bottom-[10px] left-[15px] bg-slate-800 rounded-full -z-10" />
 
             {[
-              { year: "2022", text: "Identified the demand-planning gap in mid-market enterprises across South Asia.", progress: 0.1 },
-              { year: "2023", text: "First agent deployed: Forecast Intelligence — reducing stockouts by 31% in an FMCG pilot.", progress: 0.4 },
-              { year: "2024", text: "Expanded to 9 autonomous agents, covering the full demand intelligence lifecycle.", progress: 0.7 },
-              { year: "2025", text: "Zappcode opens to the enterprise waitlist — 50+ companies onboarding.", progress: 1.0 },
+              { year: "2022", text: "Empowering Mid-Market Enterprises Across South Asia to Overcome Demand Planning Challenges with Greater Accuracy and Control.", progress: 0.1 },
+              { year: "2023", text: "Smarter Demand Forecasting in Action: Forecast Intelligence Achieves a 31% Reduction in FMCG Stockouts During a Pilot.", progress: 0.4 },
+              { year: "2024", text: "Powering the entire demand intelligence lifecycle with 9 specialized autonomous AI agents working together.", progress: 0.7 },
+              { year: "2025", text: "Zappcode is now welcoming enterprise early adopters, with 50+ companies preparing to onboard.", progress: 1.0 },
             ].map((milestone, idx) => (
               <TimelineItem
                 key={idx}
