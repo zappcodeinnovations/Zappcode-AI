@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- The homepage opens with a short dark film (src/components/home/OpeningCurtain.tsx). Its background colour
+         is set here so the screen is never white before it. curtain.ts takes the class off again. -->
+    <script>if(location.pathname==='/'&&window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('opening-due');setTimeout(function(){document.documentElement.classList.remove('opening-due')},12000)}</script>
+    <style>
+      html.opening-due, html.opening-due body { background: #04050B !important; }
+    </style>
     <!-- Google Tag Manager (Google Analytics is set up inside this container) -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

@@ -6,6 +6,7 @@ import RobotMascot from './RobotMascot';
 import ShyRobot from './ShyRobot';
 import LeadBrief from './LeadBrief';
 import { SEND_FAILED, sendEnquiry } from './enquiry';
+import { useCurtainOpen } from './home/curtain';
 import type { Lead } from './LeadBrief';
 import type { ShyPose } from './ShyRobot';
 
@@ -47,14 +48,17 @@ export default function LeadCaptureModal() {
   const [failed, setFailed] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
 
+  const pageOpen = useCurtainOpen(); // the seconds count from when the homepage is in view, not from its opening film
+
   useEffect(() => {
+    if (!pageOpen) return;
     const hasBeenShown = sessionStorage.getItem('zappcode_modal_shown');
     // the contact page already is the form, so no popup over it
     if (!hasBeenShown && window.location.pathname !== '/contact') {
       const timer = setTimeout(() => setIsOpen(true), 7000);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [pageOpen]);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);

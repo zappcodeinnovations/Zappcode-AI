@@ -6,7 +6,7 @@ import { useReducedMotion } from 'framer-motion';
 import Navbar from '../Navbar';
 import ParticleField from './ParticleField';
 import { drop } from './ripple';
-import { curtainDue } from './curtain';
+import { useCurtainOpen } from './curtain';
 
 // Homepage banner: a clean white screen. The headline rises into place word by word, the rest
 // follows it up, and the particles open around them.
@@ -41,15 +41,17 @@ function Headline({ start }: { start: number }) {
 export default function HeroCore() {
     const reduced = useReducedMotion();
     const root = useRef<HTMLElement>(null);
-    // the words wait for the opening curtain to lift; without one they start straight away
-    const [start] = useState(() => (curtainDue() ? 1350 : 100));
+    // everything here waits for the opening film to let the page through; without one it starts straight away
+    const open = useCurtainOpen();
+    const start = 100;
     const [settled, setSettled] = useState(false);
 
     // the particles open once the headline is up
     useEffect(() => {
+        if (!open) return;
         const timer = window.setTimeout(() => setSettled(true), reduced ? 0 : start + 1100);
         return () => window.clearTimeout(timer);
-    }, [start, reduced]);
+    }, [open, reduced]);
 
     // A tap anywhere on the banner sends a water ripple through the particles. The words stay still.
     useEffect(() => {
@@ -65,7 +67,7 @@ export default function HeroCore() {
     }, [reduced]);
 
     return (
-        <section ref={root} className="relative flex min-h-svh flex-col overflow-hidden bg-white text-[#0B1030]">
+        <section ref={root} className={`relative flex min-h-svh flex-col overflow-hidden bg-white text-[#0B1030] ${open ? '' : 'hero-waiting'}`}>
             <ParticleField on={settled} />
 
             <div className="relative z-50">
